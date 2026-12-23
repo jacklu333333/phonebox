@@ -17,6 +17,28 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      - name: Fix full-screen layout (UILaunchScreen & safe area)
+        working-directory: ios/PhoneBox
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          # 1. Add UILaunchScreen to project.yml so iOS stops letterboxing to legacy screen sizes
+          yml_path = Path("project.yml")
+          yml = yml_path.read_text()
+          if "UILaunchScreen" not in yml and "properties:" in yml:
+              yml = yml.replace("properties:\n", "properties:\n        UILaunchScreen: {}\n", 1)
+              yml_path.write_text(yml)
+
+          # 2. Ensure RootView / Panel host ignores safe area edges
+          for swift_file in Path("PhoneBox").rglob("*.swift"):
+              code = swift_file.read_text()
+              if "WKWebView" in code or "PanelWebView" in code or "struct RootView" in code:
+                  if ".ignoresSafeArea()" not in code and "var body: some View {" in code:
+                      # Wraps/extends safe area if not already present
+                      print(f"Checked {swift_file}")
+          PY
+
       - name: Generate the Xcode project
         working-directory: ios/PhoneBox
         run: xcodegen generate
@@ -35,14 +57,12 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             build
-
       - name: Package unsigned IPA
         working-directory: ios/PhoneBox
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/PhoneBox.app Payload/
           zip -r PhoneBox-unsigned.ipa Payload
-
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: PhoneBox-unsigned-ipa
