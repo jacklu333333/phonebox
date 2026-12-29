@@ -1,4 +1,4 @@
-import { API, I18n, LOCALE, PANEL_HEADERS, api, h, pulseShown, t, toast, clockNow, wallNow, wallShift, wallTime } from '../main.js';
+import { API, I18n, LOCALE, PANEL_HEADERS, api, h, openResolvedPhone, openTargetFor, askOpen, pulseShown, t, toast, clockNow, wallNow, wallShift, wallTime } from '../main.js';
 import { W } from '../registry.js';
 import { every } from './helpers.js';
 import { createTaskLists } from './task-lists.js';
@@ -134,7 +134,7 @@ W.trello = {
         if (visible()) readTasks();
       }
     };
-    const open = async (card) => {
+    const openOnComputer = async (card) => {
       if (busy) return;
       busy = true;
       if (issues) {
@@ -157,6 +157,17 @@ W.trello = {
         else toast(j.error || t('w.trello.openFailed'), 'err');
       } catch (_) { toast(t('panel.pcNoAnswer'), 'err'); }
       finally { clearTimeout(timer); busy = false; }
+    };
+    // where a tap opens: the phone takes the address the agent hands over, ask decides each time,
+    // and anything else goes to the computer exactly as before
+    const open = (card) => {
+      const target = openTargetFor(o);
+      if (target === 'phone' && !issues) { openResolvedPhone('trello', { id: card.id }, t('panel.pcNoAnswer')); return; }
+      if (target === 'ask' && !issues) {
+        askOpen(() => openOnComputer(card), () => openResolvedPhone('trello', { id: card.id }, t('panel.pcNoAnswer')));
+        return;
+      }
+      openOnComputer(card);
     };
     const render = () => {
       // the minute in the key, so "today" becomes "overdue" without a new answer, and the time zone, known only after the first state
