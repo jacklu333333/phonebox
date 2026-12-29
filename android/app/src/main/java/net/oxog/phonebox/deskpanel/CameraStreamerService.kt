@@ -24,7 +24,6 @@ import android.util.Size
 import java.io.BufferedOutputStream
 import java.io.DataOutputStream
 import java.net.InetSocketAddress
-import java.net.LocalServerSocket
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.concurrent.ArrayBlockingQueue
@@ -41,8 +40,9 @@ enum class CameraState { OFF, WAITING, LIVE, RECONNECTING, ERROR }
  * on the wire as a 4-byte big-endian length followed by the JPEG bytes — the one transport every PC sink speaks.
  *
  * Two listeners serve the frames:
- *  - the abstract socket "phonebox_cam" (the USB path — the computer's agent forwards a free local port to
- *    localabstract:phonebox_cam, PhoneMic's pattern), created whenever streaming is on;
+ *  - a loopback-only TCP listener on port 38998 (the USB path — the computer's agent forwards a free local port to
+ *    tcp:38998 on the phone; bound to 127.0.0.1, so nothing on the network can reach it), created whenever
+ *    streaming is on;
  *  - a TCP listener on port 38999 that binds ONLY while the owner has also turned on LAN sharing in-app for this
  *    session (a separate switch, off by default), so no unauthenticated camera server listens on the network unless
  *    they say so (plan §3, finding 2).
@@ -79,7 +79,7 @@ class CameraStreamerService : Service() {
      *  drops to latest too, so the two ends agree on what "slow" means). */
     private val frames = ArrayBlockingQueue<ByteArray>(1)
     private val clients = ArrayList<Client>()
-    private var usbServer: LocalServerSocket? = null
+    private var usbServer: ServerSocket? = null
     private var lanServer: ServerSocket? = null
     private var sender: Thread? = null
     private var camera: CameraDevice? = null
@@ -133,11 +133,14 @@ class CameraStreamerService : Service() {
         return START_STICKY
     }
 
-    /** The USB path: an abstract socket the agent's adb forward connects to. Created whenever streaming is on. */
+    /** The USB path: a loopback-only TCP listener the agent's adb forward (tcp:free → tcp:38998) connects to.
+     *  Created whenever streaming is on; bound to 127.0.0.1 so no network peer can reach it. */
     private fun openUsbListener() {
         if (usbServer != null) return
         try {
-            val server = LocalServerSocket(SOCKET_NAME)
+            val server = ServerSocket()
+            server.reuseAddress = true
+            server.bind(InetSocketAddress("127.0.0.1", USB_PORT))
             usbServer = server
             Thread({
                 while (streaming) {
@@ -213,12 +216,15 @@ class CameraStreamerService : Service() {
      *  computer that cannot keep up never stalls the camera. */
     private fun startSender() {
         if (sender != null) return
-        sender = Thread({
+        val t = Thread({
             while (streaming) {
                 val frame = try { frames.poll(250, TimeUnit.MILLISECONDS) } catch (_: InterruptedException) { null }
                 if (frame != null) writeFrame(frame)
             }
-        }, "phone-cam-send").apply { isDaemon = true }.start()
+        }, "phone-cam-send")
+        t.isDaemon = true
+        t.start()
+        sender = t
     }
 
     private fun writeFrame(frame: ByteArray) {
@@ -302,10 +308,11 @@ class CameraStreamerService : Service() {
             return
         }
         try {
+            val characteristics = manager.getCameraCharacteristics(id) // the id came from cameraIdList: valid by construction
             manager.openCamera(id, object : CameraDevice.StateCallback() {
                 override fun onOpened(camera: CameraDevice) {
                     if (mine != generation || !streaming) { closeQuietly(camera); return }
-                    openJpegSession(camera, mine)
+                    openJpegSession(camera, mine, characteristics)
                 }
 
                 override fun onDisconnected(camera: CameraDevice) {
@@ -332,9 +339,9 @@ class CameraStreamerService : Service() {
 
     /** The one fixed capture size for the whole session: 1280x720 when the camera has it, otherwise the smallest
      *  landscape size that covers it. Chosen once, never negotiated mid-stream (the plan's cut-line). */
-    private fun pickJpegSize(camera: CameraDevice): Size {
+    private fun pickJpegSize(characteristics: CameraCharacteristics): Size {
         val wanted = Size(1280, 720)
-        val sizes = camera.characteristics
+        val sizes = characteristics
             .get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
             ?.getOutputSizes(ImageFormat.JPEG)
         if (sizes == null || sizes.isEmpty()) return wanted // the ImageReader fails loudly if truly unsupported
@@ -346,9 +353,9 @@ class CameraStreamerService : Service() {
 
     /** A JPEG capture session over an ImageReader: a repeating preview request makes the camera encode a JPEG per
      *  frame (the camera's own JPEG output — hardware, low CPU, as the plan asks). */
-    private fun openJpegSession(camera: CameraDevice, mine: Int) {
+    private fun openJpegSession(camera: CameraDevice, mine: Int, characteristics: CameraCharacteristics) {
         try {
-            val size = pickJpegSize(camera)
+            val size = pickJpegSize(characteristics)
             val imageReader = ImageReader.newInstance(size.width, size.height, ImageFormat.JPEG, 2)
             imageReader.setOnImageAvailableListener({ r ->
                 if (mine != generation || !streaming) return@setOnImageAvailableListener
@@ -374,7 +381,7 @@ class CameraStreamerService : Service() {
                     if (mine != generation || !streaming) { closeQuietly(s); return }
                     session = s
                     try {
-                        s.setRepeatingRequest(s.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).build(), null, null)
+                        s.setRepeatingRequest(camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).build(), null, null)
                         // only "waiting" when nobody is connected: a computer that connected while the camera was
                         // still opening has already put the state at LIVE, and that is the truth
                         main.post { if (mine == generation && streaming && !shuttingDown && synchronized(clients) { clients.isEmpty() }) BridgePrefs.cameraState = CameraState.WAITING }
@@ -438,10 +445,10 @@ class CameraStreamerService : Service() {
         closeQuietly(lanServer); lanServer = null
         forceCloseClients()
         frames.clear()
-        // the camera work happens on its own thread, in order with anything still running there; quitSafely lets the
-        // posted release run first
+        // the camera work happens on its own thread, in order with anything still running there; quitSafely on the
+        // thread lets the posted release run first (Handler itself has no quit — the thread does)
         cameraHandler.post { releaseCamera() }
-        cameraHandler.quitSafely()
+        cameraThread.quitSafely()
         BridgePrefs.cameraState = state
         BridgePrefs.cameraError = detail
         stopSelf()
@@ -479,8 +486,9 @@ class CameraStreamerService : Service() {
     }
 
     companion object {
-        /** The abstract socket's name: the agent forwards a free local port to localabstract:phonebox_cam (PhoneMic's pattern). */
-        const val SOCKET_NAME = "phonebox_cam"
+        /** The USB path's port: the phone listens on 127.0.0.1 only, and the agent's adb forward (tcp:free →
+         *  tcp:38998) reaches it through the device. Loopback-only: no network peer can connect (plan §1, finding 2). */
+        const val USB_PORT = 38998
 
         /** The LAN listener's port, bound only while LAN sharing is on (plan §1, finding 13 — never the USB forward's port). */
         const val LAN_PORT = 38999

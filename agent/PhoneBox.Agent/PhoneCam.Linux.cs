@@ -5,8 +5,8 @@ namespace PhoneBox.Agent;
 
 /// <summary>
 /// PhoneCam's Linux half (plan §4, T2b): the real camera source — for "usb", an adb forward to the phone's
-/// abstract <c>phonebox_cam</c> socket (PhoneMic.cs:340-342's pattern: a free loopback port from
-/// <see cref="UsbLink.FreeLoopbackPort"/>, never the phone's 38999, finding 13) and a TCP connect through it;
+/// loopback-only camera listener on <c>tcp:38998</c> (through a free PC-side loopback port from
+/// <see cref="UsbLink.FreeLoopbackPort"/>, finding 13) and a TCP connect through it;
 /// for "lan", a TCP connect to the phone's own listener — and the Linux sink: ffmpeg (resolved the repo's way,
 /// <see cref="CameraFeeds.FindFfmpeg"/> with the <c>Cameras.Ffmpeg</c> override, finding 17: a clear error when
 /// absent, never a silent hang) decoding the phone's JPEG frames into a v4l2loopback device, so any V4L2 app
@@ -26,9 +26,9 @@ namespace PhoneBox.Agent;
 /// </summary>
 internal sealed class PhoneCamLinux : PhoneCam
 {
-    /// <summary>The phone app's abstract socket name (plan §3): the USB forward's remote end
-    /// (<c>localabstract:phonebox_cam</c>, as the PhoneBox app's CameraStreamerService listens on it).</summary>
-    internal const string SocketName = "phonebox_cam";
+    /// <summary>The phone app's USB camera listener port (plan §3): CameraStreamerService binds 127.0.0.1:38998
+    /// while streaming, and the USB forward's remote end is <c>tcp:38998</c> on the phone.</summary>
+    internal const int UsbPort = 38998;
 
     /// <summary>
     /// The pixel format ffmpeg writes the loopback device in. Decided by PLAN-v2 §5.2: if the device's output
@@ -74,7 +74,7 @@ internal sealed class PhoneCamLinux : PhoneCam
     // ------------------------------------------------------------ the source (plan §3, §4)
 
     /// <summary>
-    /// The real connect (T2b): "usb" sets up an adb forward to the phone's abstract camera socket and connects
+    /// The real connect (T2b): "usb" sets up an adb forward to the phone's loopback camera listener and connects
     /// through it; "lan" connects to the phone's own listener. Everything is bounded — a missing adb, no device,
     /// an unreachable phone or a missing ffmpeg ends the session with a clear error (PhoneCam's error state plus
     /// its backoff), never a hang. The forward is recorded as soon as it exists, so a failure after it still
@@ -113,9 +113,9 @@ internal sealed class PhoneCamLinux : PhoneCam
                 ?? throw new IOException("adb was not found: install Android platform-tools, or set the adb path in Settings › Phone connection");
             var serial = await FirstAdbSerialAsync(adb, ct)
                 ?? throw new IOException("no adb device: connect the phone over USB with USB debugging on (or switch the source mode to \"lan\")");
-            var port = UsbLink.FreeLoopbackPort(); // finding 13: the forward's own free port, never the phone's 38999
-            // PhoneMic.cs:342's pattern; recorded before connecting so a connect failure still removes it
-            await AdbReverse.Adb(adb, $"-s {serial} forward tcp:{port} localabstract:{SocketName}", ct);
+            var port = UsbLink.FreeLoopbackPort(); // finding 13: the forward's own free port, never the phone's 38998/38999
+            // recorded before connecting so a connect failure still removes it
+            await AdbReverse.Adb(adb, $"-s {serial} forward tcp:{port} tcp:{UsbPort}", ct);
             Interlocked.Exchange(ref _adbPath, adb);
             Interlocked.Exchange(ref _adbSerial, serial);
             Interlocked.Exchange(ref _forwardPort, port);
