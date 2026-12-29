@@ -943,7 +943,7 @@ app.MapGet("/api/stocks/minutes", async (StockService stocks, ConfigStore cfg, s
 // computer never agreed to watch.
 app.MapPost("/api/open/quote", (string? symbol, ConfigStore cfg) =>
 {
-    if (!cfg.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == "stocks" && w.Bool("open") == true))
+    if (!cfg.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == "stocks" && w.OpenTarget() is "computer" or "ask"))
         return Results.BadRequest(new { error = "Opening on the computer is off for this widget" });
     if (!StockService.InWatchlist(cfg, symbol)) return Results.BadRequest(new { error = "Not a watchlist symbol" });
     return StockService.QuotePage(symbol) is not { } page
@@ -1033,7 +1033,7 @@ app.MapPost("/api/open/push", (string? key, int? id, long? at, ConfigStore cfg, 
 
 /// <summary>Whether an enabled page shows a Pushed value widget for this key whose opening option is on (the feeds' rule).</summary>
 static bool OpenPushWidgetAllowed(ConfigStore cfg, string? key) =>
-    cfg.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == "push" && w.Str("key") == (key ?? "") && w.Bool("open") == true);
+    cfg.Get().Widgets(enabledPagesOnly: true).Any(w => w.Type == "push" && w.Str("key") == (key ?? "") && w.OpenTarget() is "computer" or "ask");
 
 static IResult OpenOnPc(Uri url)
 {
