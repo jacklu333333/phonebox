@@ -128,6 +128,7 @@ internal static class SettingsSave
         if (page is null) return prepared;
         page.Display ??= new();
         page.PhoneMic ??= new();
+        page.PhoneCam ??= new();
         switches(page);
         return prepared with { Body = JsonSerializer.Serialize(page, ConfigStore.WriteOpts) };
     }

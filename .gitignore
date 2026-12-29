@@ -45,7 +45,10 @@ config.json.bak
 # UI tests (tools/ui-tests)
 .ui-site/
 ui-test-report/
-tools/ui-tests/node_modules/
+# no trailing slash on node_modules: in this checkout it is a SYMLINK, and a
+# gitignore pattern ending in "/" only matches real directories (git treats a
+# symlink as a file) — the slash version silently did not ignore it.
+tools/ui-tests/node_modules
 tools/ui-tests/test-results/
 
 .wrongstack/

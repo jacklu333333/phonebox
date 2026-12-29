@@ -31,6 +31,28 @@ object BridgePrefs {
         prefs(context).edit().putBoolean("clipboard", on).apply()
     }
 
+    /**
+     * The phone's back camera streams to the computer (CameraStreamerService, PhoneCam): back camera only, fixed
+     * landscape, off until the owner turns it on. The computer's agent connects to what the app exposes — there is
+     * no command channel from the computer to start it (plan §3).
+     */
+    fun cameraEnabled(context: Context): Boolean = prefs(context).getBoolean("camera", false)
+
+    fun setCameraEnabled(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("camera", on).apply()
+    }
+
+    /**
+     * LAN sharing: also serve the camera to the local network (TCP 38999, unencrypted, no password) for as long as
+     * camera sharing is on — a session switch, and off by default, so nothing listens on the network unless the
+     * owner says so (plan §3, finding 2).
+     */
+    fun cameraLanEnabled(context: Context): Boolean = prefs(context).getBoolean("cameraLan", false)
+
+    fun setCameraLanEnabled(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("cameraLan", on).apply()
+    }
+
     /** The bridge's pieces (Send to Mac entry points, boot start, notification listener) are switched on: set by a sync with a switch on, cleared by the clean-up. */
     fun live(context: Context): Boolean = prefs(context).getBoolean("live", false)
 
@@ -139,6 +161,12 @@ object BridgePrefs {
     /** How the last notification went, for the screen. In memory only. */
     @Volatile var notificationOutcome: NotificationOutcome = NotificationOutcome.NONE
     @Volatile var clipboardState: ClipboardState = ClipboardState.STOPPED
+
+    /** The camera streamer's state for the Phone bridge screen. In memory only. */
+    @Volatile var cameraState: CameraState = CameraState.OFF
+
+    /** Why the camera stopped or could not start (a message for the screen, never image data). In memory only. */
+    @Volatile var cameraError: String? = null
 
     /** The last thing that went wrong starting the service (a class name, never clipboard text), shown on the screen. */
     @Volatile var lastError: String? = null

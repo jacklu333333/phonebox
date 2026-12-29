@@ -241,6 +241,8 @@ public sealed class AgentConfig
     public ComputerTimeConfig ComputerTime { get; set; } = new();
     /// <summary>The phone's microphone, played into a virtual audio cable (Windows; off by default).</summary>
     public PhoneMicConfig PhoneMic { get; set; } = new();
+    /// <summary>The phone's camera as a computer webcam (Linux: a v4l2loopback device; off by default).</summary>
+    public PhoneCamConfig PhoneCam { get; set; } = new();
     /// <summary>The user's corrections of the shipped interface text (Settings › System › Translations), by language and
     /// key: dictionary keys as they are, catalog and panel entries as "tc:" or "tp:" and their English text. Text only
     /// (<see cref="TranslationOverrides"/>); the settings page, the panel preview and the phones show them.</summary>
@@ -1905,6 +1907,29 @@ public sealed class PhoneMicConfig
     public bool Bluetooth { get; set; }
 }
 
+/// <summary>
+/// The phone camera (see PhoneCam.cs): the PhoneBox app streams the phone's camera as length-prefixed JPEG frames over
+/// TCP — through an adb forward on USB, or to the phone's own LAN listener while LAN sharing is enabled in the app —
+/// and the agent decodes them with ffmpeg into a video device (Linux: v4l2loopback), so apps see the phone as a webcam.
+/// </summary>
+public sealed class PhoneCamConfig
+{
+    public bool Enabled { get; set; }
+    /// <summary>The video device the decoded frames are written to (Linux: the v4l2loopback node).</summary>
+    public string DevicePath { get; set; } = "/dev/video9";
+    /// <summary>The phone's LAN listener port for SourceMode "lan". The USB forward uses a free local port of its own
+    /// (UsbLink.FreeLoopbackPort), never this one.</summary>
+    public int Port { get; set; } = 38999;
+    public int Width { get; set; } = 1280;
+    public int Height { get; set; } = 720;
+    public int Fps { get; set; } = 30;
+    /// <summary>"usb" (an adb forward; the safe default) or "lan" (the phone's Wi-Fi listener: unencrypted, and it
+    /// exists only while LAN sharing is enabled in the PhoneBox app for that session).</summary>
+    public string SourceMode { get; set; } = "usb";
+    /// <summary>The phone's address on the LAN (SourceMode "lan").</summary>
+    public string? LanHost { get; set; }
+}
+
 public sealed class ObsConfig
 {
     public bool Enabled { get; set; }
@@ -2721,10 +2746,15 @@ public sealed partial class ConfigStore(string path)
     public string? SetPhoneMic(bool? on) =>
         SetSwitch(on, PhoneMicSwitch);
 
+    /// <summary>Switches the phone camera on or off, as <see cref="SetPhoneMic"/> does for its setting.</summary>
+    public string? SetPhoneCam(bool? on) =>
+        SetSwitch(on, PhoneCamSwitch);
+
     /// <summary>One saved setting that a key can switch without the settings page.</summary>
     private sealed record KeySwitch(string What, Func<AgentConfig, bool> Read, Action<AgentConfig, bool> Write);
     private static readonly KeySwitch NotifySoundSwitch = new("the notification sound", c => c.Display.NotifySound, (c, v) => c.Display.NotifySound = v);
     private static readonly KeySwitch PhoneMicSwitch = new("the phone mic", c => c.PhoneMic.Enabled, (c, v) => c.PhoneMic.Enabled = v);
+    private static readonly KeySwitch PhoneCamSwitch = new("the phone camera", c => c.PhoneCam.Enabled, (c, v) => c.PhoneCam.Enabled = v);
 
     /// <summary>The last switches written, oldest first: the version each started from and made, and the value before it.</summary>
     private readonly List<(long Before, long After, KeySwitch Switch, bool Was)> _switched = [];
@@ -3348,6 +3378,15 @@ public sealed partial class ConfigStore(string path)
         mic.MaxBufferMs = Math.Clamp(mic.MaxBufferMs, mic.LatencyMs + 20, 900);
         mic.Gain = double.IsFinite(mic.Gain) ? Math.Clamp(mic.Gain, 0, 8) : 1;
         mic.ServerPath = string.IsNullOrWhiteSpace(mic.ServerPath) ? null : mic.ServerPath.Trim();
+        c.PhoneCam ??= new();
+        var phoneCam = c.PhoneCam;
+        if (phoneCam.SourceMode is not ("usb" or "lan")) phoneCam.SourceMode = "usb";
+        phoneCam.DevicePath = string.IsNullOrWhiteSpace(phoneCam.DevicePath) ? "/dev/video9" : phoneCam.DevicePath.Trim();
+        phoneCam.Port = Math.Clamp(phoneCam.Port, 1, 65535);
+        phoneCam.Width = Math.Clamp(phoneCam.Width, 16, 7680);
+        phoneCam.Height = Math.Clamp(phoneCam.Height, 16, 4320);
+        phoneCam.Fps = Math.Clamp(phoneCam.Fps, 1, 120);
+        phoneCam.LanHost = string.IsNullOrWhiteSpace(phoneCam.LanHost) ? null : phoneCam.LanHost.Trim();
         c.Discord ??= new();
         c.Discord.ClientId = string.IsNullOrWhiteSpace(c.Discord.ClientId) ? null : c.Discord.ClientId.Trim();
         c.Discord.ClientSecret = string.IsNullOrWhiteSpace(c.Discord.ClientSecret) ? null : c.Discord.ClientSecret.Trim();

@@ -37,6 +37,8 @@ class BridgeActivity : Activity() {
     private lateinit var mediaDot: View
     private lateinit var badgeStatus: TextView
     private lateinit var badgeDot: View
+    private lateinit var camStatus: TextView
+    private lateinit var camDot: View
     private var lastDot: View? = null
     private lateinit var restrictedHelp: TextView
     private lateinit var appInfoButton: Button
@@ -75,6 +77,23 @@ class BridgeActivity : Activity() {
                     NotificationOutcome.UNREACHABLE -> R.string.bridge_last_failed
                 })
                 lastDot?.let { paint(it, when (outcome) { NotificationOutcome.OK -> good; NotificationOutcome.NONE -> grey; NotificationOutcome.MAC_OFF -> bad; NotificationOutcome.UNREACHABLE -> wait }) }
+                // the camera: grey off, amber waiting for the computer (or, during the reconnect grace window,
+                // amber "waiting for the computer back…"), green live, red when something must be done —
+                // and the detail, when there is one, follows in brackets like the clipboard's stopped line
+                camStatus.text = getString(when (BridgePrefs.cameraState) {
+                    CameraState.OFF -> R.string.bridge_state_off
+                    CameraState.WAITING -> R.string.phonecam_state_waiting
+                    CameraState.LIVE -> R.string.phonecam_state_live
+                    CameraState.RECONNECTING -> R.string.phonecam_state_reconnecting
+                    CameraState.ERROR -> R.string.phonecam_state_error
+                }) + (BridgePrefs.cameraError?.let { " ($it)" } ?: "")
+                paint(camDot, when (BridgePrefs.cameraState) {
+                    CameraState.OFF -> grey
+                    CameraState.WAITING -> wait
+                    CameraState.LIVE -> good
+                    CameraState.RECONNECTING -> wait // grace window: the computer may come back on its own (plan §3, T6)
+                    CameraState.ERROR -> bad
+                })
             }
             // the restricted-settings hint is only for a person who cannot switch the access on
             val needHelp = !accessAllowed
@@ -198,6 +217,34 @@ class BridgeActivity : Activity() {
                 label(getString(R.string.bridge_clipboard_help), 13f, mutedColor),
             ), 16)
 
+            // ---- the phone's camera (PhoneCam): the back camera streams to the computer — USB first, and the local
+            // network only when the LAN switch below says so (off by default; plan §3)
+            add(card(
+                switchRow(getString(R.string.phonecam_switch), BridgePrefs.cameraEnabled(this)) { on ->
+                    BridgePrefs.setCameraEnabled(this, on)
+                    if (on) {
+                        val ask = ArrayList<String>()
+                        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+                            ask.add(Manifest.permission.POST_NOTIFICATIONS)
+                        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
+                            ask.add(Manifest.permission.CAMERA)
+                        if (ask.isNotEmpty()) {
+                            // the service reports a missing permission as a visible error instead of hanging; asking
+                            // first keeps that from flashing while the answer is still on screen (the result re-syncs)
+                            requestPermissions(ask.toTypedArray(), 3)
+                            return@switchRow
+                        }
+                    }
+                    CameraStreamerService.sync(this)
+                },
+                switchRow(getString(R.string.phonecam_lan_switch), BridgePrefs.cameraLanEnabled(this)) { on ->
+                    BridgePrefs.setCameraLanEnabled(this, on)
+                    CameraStreamerService.sync(this) // on binds the TCP listener while streaming, off closes it
+                },
+                statusRow({ camDot = it }, { camStatus = it }),
+                label(getString(R.string.phonecam_help), 13f, mutedColor),
+            ), 12)
+
             // ---- notifications on the Mac
             add(card(
                 switchRow(getString(R.string.bridge_notifications_switch), BridgePrefs.notificationsEnabled(this)) { on ->
@@ -272,6 +319,8 @@ class BridgeActivity : Activity() {
         BridgeBatteryJob.restore(applicationContext)
         // Android may have stopped the service (the Task Manager, an update): opening the screen brings it back
         if (!mediaOnly && BridgePrefs.clipboardEnabled(this) && BridgePrefs.clipboardState == ClipboardState.STOPPED) ClipboardService.sync(this)
+        // the camera's streamer too: a stop (the computer disconnecting, Android's doing) is undone by opening the screen
+        if (!mediaOnly && BridgePrefs.cameraEnabled(this)) CameraStreamerService.sync(this)
         if (!mediaOnly) askForContactsOnce()
         if (BridgePrefs.phoneMediaEnabled(this)) playersCard.load()
         handler.post(refresh)
@@ -287,6 +336,13 @@ class BridgeActivity : Activity() {
         if (Build.VERSION.SDK_INT < 23 || !BridgePrefs.notificationsEnabled(this) || ContactNames.allowed(this) || BridgePrefs.askedContacts(this)) return
         BridgePrefs.setAskedContacts(this)
         requestPermissions(arrayOf(Manifest.permission.READ_CONTACTS), 2)
+    }
+
+    /** The camera switch's answer (request code 3, next to the clipboard's 1 and Contacts' 2): start the streamer
+     *  now that the question is settled — a denied CAMERA permission comes back as the service's visible error. */
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 3) CameraStreamerService.sync(this)
     }
 
     override fun onPause() {

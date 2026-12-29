@@ -119,6 +119,11 @@
   // PipeWire ("endpoint", a virtual cable, is for Windows only). Settings › General › Phone mic › Set up turns it on and fetches
   // scrcpy-server 5.0.1 from GitHub if it is missing ("serverPath": null = the copy next to this file)
   "phoneMic": { "enabled": false, "source": "mic-camcorder", "endpoint": "CABLE Input", "latencyMs": 50, "maxBufferMs": 150, "gain": 1, "serverPath": null, "startMuted": false, "bluetooth": false },
+  // Phone camera (Linux: the v4l2loopback device, off by default). The PhoneBox app streams the phone's camera as JPEG
+  // frames over TCP and the agent decodes them with ffmpeg into "devicePath", so apps see the phone as a webcam.
+  // "sourceMode": "usb" (an adb forward; the safe default) or "lan" (the phone's own listener on "port"; unencrypted,
+  // and it exists only while LAN sharing is enabled in the PhoneBox app). Settings › General › Phone camera
+  "phoneCam": { "enabled": false, "devicePath": "/dev/video9", "port": 38999, "width": 1280, "height": 720, "fps": 30, "sourceMode": "usb", "lanHost": null },
   // Your corrections of the interface text (Settings › System › Translations), by language and key; text only
   "translations": {},
   // Steam friends widget: enter your SteamID64 and a user Web API key in Settings › General (see docs/STEAM.md)

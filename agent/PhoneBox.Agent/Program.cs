@@ -261,6 +261,29 @@ AddMonitor<RuleScreenOff>(builder.Services);
 AddMonitor<ChargeGuard>(builder.Services);
 // the phone's microphone into a virtual cable (off by default)
 AddMonitor<PhoneMic>(builder.Services);
+// The phone's camera as a computer webcam (off by default). PhoneCam takes its options as a factory, read from the
+// settings on every poll; the connect and the sink come from PhoneCamLinux (PhoneCam.Linux.cs): an adb forward +
+// socket for "usb", the phone's LAN listener for "lan", ffmpeg decoding into a v4l2loopback device on Linux.
+// Windows/macOS report unavailable until their sinks land (phases B/C). The explicit factory stands in for
+// AddMonitor's activation, which cannot supply the constructor parameters.
+builder.Services.AddSingleton<PhoneCam>(sp =>
+{
+    var cfg = sp.GetRequiredService<ConfigStore>();
+    var log = sp.GetRequiredService<ILogger<PhoneCam>>();
+    // The connect factory is PhoneCamLinux's own instance method, reached late-bound through this local: the base
+    // constructor runs before the instance exists, so a method group cannot be named in that call (a C# rule).
+    PhoneCamLinux? cam = null;
+    var source = new Func<CancellationToken, Task<Stream>>(ct => cam!.ConnectSourceAsync(ct));
+    cam = new PhoneCamLinux(
+        () =>
+        {
+            var c = cfg.Get().PhoneCam;
+            return new PhoneCamOptions { Enabled = c.Enabled, SourceMode = c.SourceMode, LanHost = c.LanHost, Port = c.Port, Fps = c.Fps };
+        },
+        cfg, log, source);
+    return cam;
+});
+builder.Services.AddHostedService(sp => sp.GetRequiredService<PhoneCam>());
 builder.Services.AddHostedService<Tray>();
 // #1008: names a background service that failed and stopped the host, for the exit code below
 builder.Services.AddSingleton(sp => new HostFailure(() => sp.GetServices<IHostedService>(), sp.GetRequiredService<ILogger<HostFailure>>()));
@@ -982,6 +1005,15 @@ app.MapPost("/api/phone-mic/setup", async (ConfigStore cfg, CancellationToken ct
 #endif
     return Results.Json(r);
 });
+// Phone cam status for the settings page and scripts (local port only: not a phone path, see Lan.AllowedOverLan).
+app.MapGet("/api/phone-cam", (PhoneCam cam) => Results.Json(new { cam = cam.Snapshot() }));
+// The settings switch's on/off and the card's kill switch: the setting is saved here and PhoneCam's loop follows
+// within a second, as the mic's does; off runs the stop sequence (socket, ffmpeg, adb forward, writer).
+app.MapPost("/api/phone-cam/toggle", (bool? enabled, ConfigStore cfg, PhoneCam cam) =>
+{
+    if (cfg.SetPhoneCam(enabled) is { } error) return Results.BadRequest(new { error });
+    return Results.Json(new { cam = cam.Snapshot() });
+});
 app.MapPost("/api/phone/open", async (AdbReverse adb) => { await adb.OpenPanelAsync(); return Results.Ok(); });
 
 // Widget types and page templates for the settings page's layout editor.
@@ -1146,6 +1178,13 @@ object State(IServiceProvider sp, long? ev, bool includeAndroid = true, string? 
         toggles = StateParts.Read("toggles", () => cfgNow is null ? null : Shortcuts.States(cfgNow, push, audioControl, () => audioNow)),
         cycles = StateParts.Read("cycles", () => cfgNow is null ? null : Shortcuts.CycleStates(cfgNow)),
         phoneMic = StateParts.Read("phoneMic", () => sp.GetRequiredService<PhoneMic>().PhoneState(phoneMicCaptured)),
+        // the phone camera's state while it is on (null while off), for the panel's live indicator; the frame age
+        // says the stream is moving, not just connected (PhoneCam has no PhoneState of its own: this is its shape)
+        phoneCam = StateParts.Read("phoneCam", () =>
+        {
+            var cam = sp.GetRequiredService<PhoneCam>();
+            return cam.Enabled ? new { state = cam.State, text = cam.StateText, live = cam.State == "live", frameAgeMs = cam.FrameAgeMs, reconnects = cam.Reconnects, recoveryMs = cam.LastRecoveryMs } : null;
+        }),
         // Windows "follow the computer lock": while the session is locked, a panel with Standby on lets go of its screen hold
         sessionLocked = WindowsSessionState.Locked,
     };

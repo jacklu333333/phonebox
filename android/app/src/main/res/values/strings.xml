@@ -58,6 +58,25 @@
     <string name="bridge_last_failed">Last notification could not reach the Mac; it is kept for two minutes</string>
     <string name="bridge_state_unsupported">This computer can\'t share the clipboard: the phone bridge needs the PhoneBox agent on a Mac</string>
     <string name="bridge_state_stopped">Stopped by Android. Open this screen again, or restart PhoneBox, to reconnect</string>
+    <!-- Phone camera (PhoneCam, CameraStreamerService): the back camera streams to the computer while the owner has
+         the switch on. USB first; LAN sharing is a separate, off-by-default switch (plan §3). Only English lives
+         here for the spike; the other languages fall back to it until they are translated. -->
+    <string name="phonecam_switch">Share the camera with the computer</string>
+    <string name="phonecam_help">Streams this phone\'s back camera (landscape, 1280×720) to the PhoneBox agent on the computer. USB is the safe path; turn on Wi-Fi sharing only if you trust the local network. The camera runs only while this switch is on, the notification stays visible while it streams, and Android\'s green camera light cannot be hidden by anyone.</string>
+    <string name="phonecam_lan_switch">Share over Wi-Fi as well</string>
+    <string name="phonecam_lan_help">Off by default. While camera sharing is on, anything on the local network can watch the camera (port 38999, no password, no encryption) when this is on. Turn it off when you are done.</string>
+    <string name="phonecam_state_waiting">Waiting for the computer…</string>
+    <string name="phonecam_state_reconnecting">Waiting for the computer back…</string>
+    <string name="phonecam_state_live">Streaming to the computer</string>
+    <string name="phonecam_state_error">Camera sharing stopped</string>
+    <string name="phonecam_notification_channel">Camera sharing</string>
+    <string name="phonecam_notification_title">PhoneBox is sharing the camera</string>
+    <string name="phonecam_error_gone">The computer disconnected — open this screen again to share again</string>
+    <string name="phonecam_error_in_use">Another app is using the camera</string>
+    <string name="phonecam_error_max_in_use">Too many apps are using the camera</string>
+    <string name="phonecam_error_permission">PhoneBox does not have the camera permission</string>
+    <string name="phonecam_error_nocamera">This phone has no back camera</string>
+    <string name="phonecam_error_setup">The camera could not be set up</string>
     <!-- Phone bridge: the confirmation before Send to Mac from another app (Share, text selection), a key the Mac no longer
          accepts (401), and a send whose answer was lost (the text may be on the Mac). -->
     <string name="bridge_confirm_title">Send this text to the Mac\'s clipboard?</string>

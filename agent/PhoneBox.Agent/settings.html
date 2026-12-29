@@ -1392,6 +1392,24 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <p class="hint" style="margin:6px 0 0" data-i18n="s.phoneMic.muteNote">Mute only silences the mic on this computer; while the phone mic is on, the phone keeps recording. Turn it off to stop recording.</p>
       </div>
 
+      <!-- Phone camera (the Linux sink for now; Windows and macOS follow). Its labels are plain English for the spike:
+           the s.phoneCam.* catalog entries belong in the panel's i18n.js, outside this change's scope; the live line
+           shows the agent's own state text (off/waiting/connecting/live/error), as the mic's does. -->
+      <div class="card" data-status="phoneCam.enabled" data-area="device" id="phoneCamCard">
+        <h3>Phone camera</h3>
+        <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="phoneCam.enabled" aria-labelledby="phoneCamEnabledLabel"><span></span></label> <span id="phoneCamEnabledLabel">Use the phone's camera as a computer webcam</span></div>
+        <p class="hint" id="phoneCamHint" style="margin:0 0 12px">The PhoneBox app streams the phone's camera and the agent decodes it with ffmpeg into a video device, so apps see the phone as a webcam. Camera sharing must be on in the PhoneBox app. LAN sends the video over the local network unencrypted, and works only while LAN sharing is enabled in the app for that session. More options: Advanced › JSON (phoneCam).</p>
+        <div class="grid2">
+          <div class="field"><label>Video device</label><input type="text" data-bind="phoneCam.devicePath" placeholder="/dev/video9" spellcheck="false"></div>
+          <div class="field"><label>Source</label><select data-bind="phoneCam.sourceMode"><option value="usb">USB (adb)</option><option value="lan">LAN (Wi-Fi, unencrypted)</option></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>LAN port</label><input type="number" data-bind="phoneCam.port" data-type="int" placeholder="38999"></div>
+          <div class="field"><label>LAN host</label><input type="text" data-bind="phoneCam.lanHost" placeholder="192.168.1.50" spellcheck="false"></div>
+        </div>
+        <div class="row"><button class="btn sm" id="phoneCamStop">Stop camera now</button><span class="hint" id="phoneCamState"></span></div>
+      </div>
+
       <div class="card" data-status="night.enabled,display.nightWhenDark,display.nightWhenUnreachable" data-area="device" id="nightCard">
         <h3 data-i18n="s.night.title">Night mode</h3>
         <div class="row" style="margin-bottom:12px"><label class="switch"><input type="checkbox" data-bind="night.enabled"><span></span></label> <span data-i18n="s.night.enable">Dim the screen at night and show only the clock</span></div>
@@ -7814,6 +7832,27 @@ $('phoneMicMute').onclick = async () => {
   renderPhoneMicState();
 };
 setInterval(renderPhoneMicState, 2000);
+// Phone camera: the live state under the settings, from the agent's own state text (off/waiting/connecting/live/error),
+// as for the mic; the frame age while live says the stream is moving, not just connected.
+async function renderPhoneCamState() {
+  if (document.hidden || !$('phoneCamState')) return;
+  try {
+    const r = await (await fetch('/api/phone-cam', { cache: 'no-store' })).json();
+    const c = r.cam;
+    const parts = [c.text];
+    if (c.problem) parts.push(c.problem);
+    if (c.state === 'live' && typeof c.frameAgeMs === 'number') parts.push(c.frameAgeMs + ' ms');
+    $('phoneCamState').textContent = parts.join(' · ');
+    $('phoneCamStop').disabled = !c.enabled;
+  } catch (_) { $('phoneCamState').textContent = ''; }
+}
+// The kill switch: off now, which runs the agent's stop sequence (socket, ffmpeg, adb forward, writer) and saves the
+// setting; the live line follows on its next poll.
+$('phoneCamStop').onclick = async () => {
+  try { await fetch('/api/phone-cam/toggle?enabled=false', { method: 'POST' }); } catch (_) {}
+  renderPhoneCamState();
+};
+setInterval(renderPhoneCamState, 2000);
 
 $('obsTest').onclick = async () => {
   $('obsState').textContent = 'connecting…';
@@ -8643,7 +8682,7 @@ const RULE_PRESETS = [
 let activeRules = [];
 
 function renderRules() {
-  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.lyrics ??= { folder: '', server: '' }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false, bluetooth: false }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
+  cfg.rules ??= []; cfg.calendars ??= []; cfg.feeds ??= []; cfg.cameras ??= { ffmpeg: '', sources: [] }; cfg.lyrics ??= { folder: '', server: '' }; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.console ??= { profiles: [] }; cfg.phones ??= []; cfg.homeAssistant ??= {}; cfg.mqtt ??= { enabled: false, port: 1883, transport: 'tcp', webSocketPath: '/mqtt', keepAliveSec: 60, cleanSession: true, subscriptions: [], actions: [] }; cfg.obs ??= { enabled: false, url: 'ws://127.0.0.1:4455' }; cfg.phoneMic ??= { enabled: false, source: 'mic-camcorder', endpoint: 'CABLE Input', latencyMs: 50, maxBufferMs: 150, gain: 1, serverPath: null, startMuted: false, bluetooth: false }; cfg.phoneCam ??= { enabled: false, devicePath: '/dev/video9', port: 38999, width: 1280, height: 720, fps: 30, sourceMode: 'usb', lanHost: null }; cfg.discord ??= { enabled: false }; cfg.steam ??= { enabled: false };
   $('rulePresets').replaceChildren(...RULE_PRESETS.map(([label, make]) => h('button', { class: 'btn', onclick: () => {
     cfg.rules.push({ id: '', enabled: true, ...make() });
     renderRules(); changed();
@@ -11089,6 +11128,11 @@ async function loadInfo() {
       // on Linux the agent makes the microphone itself: no cable to install or to pick the other end of
       if (osName === 'linux') { $('phoneMicHint').dataset.i18n = 's.phoneMic.hintLinux'; $('phoneMicHint').textContent = t('s.phoneMic.hintLinux'); }
       if (has) renderPhoneMicState();
+    }
+    if ($('phoneCamCard')) {
+      // the camera sink is Linux-only for now (v4l2loopback); the Windows and macOS sinks are later phases
+      $('phoneCamCard').hidden = osName !== 'linux';
+      if (osName === 'linux') renderPhoneCamState();
     }
     $('deviceBatteriesCard').hidden = osName !== 'windows' && osName !== 'linux';
     $('windowsBatteries').hidden = osName !== 'windows';
