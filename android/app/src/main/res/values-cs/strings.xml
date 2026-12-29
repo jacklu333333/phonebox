@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Počasí podle polohy telefonu</string>
     <string name="conn_local_weather_hint">Při otevřeném panelu se přibližná poloha odesílá službě Open-Meteo. Bez polohy se použije uložené město.</string>
     <string name="weather_here">Aktuální poloha</string>
+    <string name="phonecam_switch">Sdílet fotoaparát s počítačem</string>
+    <string name="phonecam_help">Přenáší zadní fotoaparát tohoto telefonu (na šířku, 1280×720) agentovi PhoneBox v počítači. USB je bezpečná cesta; sdílení přes Wi-Fi zapínejte pouze tehdy, když důvěřujete místní síti. Fotoaparát běží pouze po dobu, kdy je tento přepínač zapnutý, oznámení zůstává během přenosu viditelné a zelené kontrolky fotoaparátu v Androidu nemůže nikdo skrýt.</string>
+    <string name="phonecam_lan_switch">Sdílet také přes Wi-Fi</string>
+    <string name="phonecam_lan_help">Ve výchozím stavu vypnuto. Po dobu, kdy je sdílení fotoaparátu zapnuto, může kterékoliv zařízení v místní síti prohlížet fotoaparát (port 38999, bez hesla, bez šifrování), pokud je toto zapnuto. Když dokončíte, vypněte jej.</string>
+    <string name="phonecam_state_waiting">Čekání na počítač…</string>
+    <string name="phonecam_state_reconnecting">Čekání na návrat počítače…</string>
+    <string name="phonecam_state_live">Přenáší se do počítače</string>
+    <string name="phonecam_state_error">Sdílení fotoaparátu skončilo</string>
+    <string name="phonecam_notification_channel">Sdílení fotoaparátu</string>
+    <string name="phonecam_notification_title">PhoneBox sdílí fotoaparát</string>
+    <string name="phonecam_error_gone">Počítač se odpojil — otevřete tuto obrazovku znovu a sdílejte znovu</string>
+    <string name="phonecam_error_in_use">Jiná aplikace používá fotoaparát</string>
+    <string name="phonecam_error_max_in_use">Příliš mnoho aplikací používá fotoaparát</string>
+    <string name="phonecam_error_permission">PhoneBox nemá oprávnění k fotoaparátu</string>
+    <string name="phonecam_error_nocamera">Tento telefon nemá zadní fotoaparát</string>
+    <string name="phonecam_error_setup">Fotoaparát se nepodařilo nastavit</string>
 </resources>

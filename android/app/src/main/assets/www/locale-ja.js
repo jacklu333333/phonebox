@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ja": {
     "strings": {
+      "s.phoneCam.title": "スマホのカメラ",
+      "s.phoneCam.enable": "スマホのカメラをパソコンのウェブカメラとして使う",
+      "s.phoneCam.hint": "PhoneBox アプリがスマホのカメラを配信し、エージェントが ffmpeg で動画デバイスにデコードするため、アプリはスマホをウェブカメラとして認識します。カメラ共有は PhoneBox アプリでオンの必要があります。LAN は動画を暗号化せずにローカルネットワーク経由で送信し、そのセッションでアプリ内の LAN 共有がオンの間だけ動作します。他のオプション：詳細 › JSON (phoneCam)。",
+      "s.phoneCam.device": "動画デバイス",
+      "s.phoneCam.source": "ソース",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi、暗号化なし)",
+      "s.phoneCam.port": "LAN ポート",
+      "s.phoneCam.host": "LAN ホスト",
+      "s.phoneCam.stop": "今すぐカメラを停止",
+
       "s.approvals.dshHint": "DSH にはフックファイルがありません。DSH に phone-bridge プラグインを入れてこれを有効にしてください。コンピューター自身の承認とスマートフォンには同時に確認が送られ、先に答えた方が採用されます。スマートフォンがない場合や応答がない場合は、DSH 自身の承認画面で確認します。DSH の承認リクエストにはコマンドもファイルも含まれないため、スマートフォンにはツールと DSH の理由だけが表示されます。そこで許可すると、何が実行されるかを見せずに承認することになります。",
       "s.approvals.dshTimeout": "DSH 自身の承認に切り替わるまでの応答秒数（コンピューターとスマートフォンには同時に確認が送られ、先に答えた方が採用されます）",
       "s.approvals.dshTimeoutHint": "プラグインには独自の制限（timeoutMs、既定 80 秒）があります。ここを大きくしても、それを超えてスマートフォンが応答できるわけではありません。",

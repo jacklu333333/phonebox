@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "tr": {
     "strings": {
+      "s.phoneCam.title": "Telefon kamerası",
+      "s.phoneCam.enable": "Telefonun kamerasını bilgisayarın web kamerası olarak kullan",
+      "s.phoneCam.hint": "PhoneBox uygulaması telefonun kamerasını akışa açar, aracı onu ffmpeg ile bir video cihazına çözer; böylece uygulamalar telefonu bir web kamerası olarak görür. Kamera paylaşımı PhoneBox uygulamasında açık olmalı. LAN, videoyu yerel ağda şifrelemeden gönderir ve yalnızca o oturum için uygulamada LAN paylaşımı açıkken çalışır. Diğer seçenekler: Gelişmiş › JSON (phoneCam).",
+      "s.phoneCam.device": "Video cihazı",
+      "s.phoneCam.source": "Kaynak",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, şifresiz)",
+      "s.phoneCam.port": "LAN bağlantı noktası",
+      "s.phoneCam.host": "LAN ana makinesi",
+      "s.phoneCam.stop": "Kamerayı şimdi durdur",
+
       "s.llamaswap.title": "llama-swap istatistikleri",
       "s.llamaswap.hint": "llama-swap yönlendiricisini bir llama-swap widget'ında gösterir: hangi modellerin yüklü olduğu, süren istekler ve geçen süreleri, bugünkü istek ve token sayıları ve üretim hızı (varsayılan olarak kapalı). Telefona yalnızca sayaçlar, model adları, yönlendiricinin sürümü, son isteğin zamanı ve süren her isteğin kimliği ile geçen süresi gönderilir — istemler, istekler veya yanıtlar asla gönderilmez.",
       "s.llamaswap.url": "Sunucu adresi (boş = kapalı)",

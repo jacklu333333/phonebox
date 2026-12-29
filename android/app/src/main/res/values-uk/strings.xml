@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Погода за місцем перебування телефону</string>
     <string name="conn_local_weather_hint">Поки панель відкрита, приблизні координати надсилаються до Open-Meteo. Якщо їх немає, використовується збережене місто.</string>
     <string name="weather_here">Поточне місцезнаходження</string>
+    <string name="phonecam_switch">Ділитися камерою з комп\'ютером</string>
+    <string name="phonecam_help">Транслює задню камеру цього телефона (горизонтально, 1280×720) агенту PhoneBox на комп\'ютері. USB — безпечний шлях; вмикайте обмін через Wi-Fi, лише якщо довіряєте локальній мережі. Камера працює лише доти, доки цей перемикач увімкнено, сповіщення залишається видимим під час трансляції, а зелений індикатор камери Android ніхто не може приховати.</string>
+    <string name="phonecam_lan_switch">Ділитися також через Wi-Fi</string>
+    <string name="phonecam_lan_help">За замовчуванням вимкнено. Коли обмін камерою увімкнено, будь-який пристрій у локальній мережі може бачити камеру (порт 38999, без пароля, без шифрування), якщо це увімкнено. Вимкніть, коли завершите.</string>
+    <string name="phonecam_state_waiting">Очікування на комп\'ютер…</string>
+    <string name="phonecam_state_reconnecting">Очікування на повернення комп\'ютера…</string>
+    <string name="phonecam_state_live">Трансляція на комп\'ютер</string>
+    <string name="phonecam_state_error">Обмін камерою зупинено</string>
+    <string name="phonecam_notification_channel">Обмін камерою</string>
+    <string name="phonecam_notification_title">PhoneBox ділиться камерою</string>
+    <string name="phonecam_error_gone">Комп\'ютер від\'єднався — відкрийте цей екран знову, щоб знову ділитися</string>
+    <string name="phonecam_error_in_use">Інший застосунок використовує камеру</string>
+    <string name="phonecam_error_max_in_use">Забагато застосунків використовують камеру</string>
+    <string name="phonecam_error_permission">PhoneBox немає дозволу на камеру</string>
+    <string name="phonecam_error_nocamera">Цей телефон не має задньої камери</string>
+    <string name="phonecam_error_setup">Не вдалося налаштувати камеру</string>
 </resources>

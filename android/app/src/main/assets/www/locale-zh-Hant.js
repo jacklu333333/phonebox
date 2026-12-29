@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "zh-Hant": {
     "strings": {
+      "s.phoneCam.title": "手機攝影機",
+      "s.phoneCam.enable": "將手機攝影機用作電腦視訊鏡頭",
+      "s.phoneCam.hint": "PhoneBox 應用程式串流手機攝影機，代理程式以 ffmpeg 將它解碼為視訊裝置，因此應用程式會把手機視為視訊鏡頭。必須在 PhoneBox 應用程式中開啟攝影機分享。LAN 會透過區域網路不加密地傳輸視訊，且僅在該工作階段於應用程式中開啟 LAN 分享時生效。其他選項：進階 › JSON (phoneCam)。",
+      "s.phoneCam.device": "視訊裝置",
+      "s.phoneCam.source": "來源",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi，不加密)",
+      "s.phoneCam.port": "LAN 連接埠",
+      "s.phoneCam.host": "LAN 主機",
+      "s.phoneCam.stop": "立即停止攝影機",
+
       "s.approvals.dshHint": "DSH 沒有鉤子檔案：請在 DSH 中安裝 phone-bridge 外掛並開啟此項。電腦自己的核准與手機會同時被詢問，誰先回應就以誰為準；沒有手機或無人回應時，DSH 會在自己的核准視窗中詢問。DSH 的核准請求不含指令或檔案，因此手機只顯示工具與 DSH 給出的原因：在那裡按「允許」即為核准，但看不到將要執行什麼。",
       "s.approvals.dshTimeout": "手機等待幾秒後交回 DSH 自己的核准（電腦與手機會同時詢問，誰先回應就以誰為準）",
       "s.approvals.dshTimeoutHint": "外掛有自己的時限（timeoutMs，預設 80 秒）：這裡設得再大，手機也不會超過它繼續等待。",

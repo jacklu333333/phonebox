@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Usar a localização do telemóvel para a meteorologia</string>
     <string name="conn_local_weather_hint">Com o painel aberto, envia a localização aproximada ao Open-Meteo. Se indisponível, usa a cidade guardada.</string>
     <string name="weather_here">Localização atual</string>
+    <string name="phonecam_switch">Partilhar a câmara com o computador</string>
+    <string name="phonecam_help">Transmite a câmara traseira deste telefone (paisagem, 1280×720) para o agente PhoneBox no computador. O USB é o caminho seguro; ative a partilha por Wi-Fi apenas se confiar na rede local. A câmara só funciona enquanto este interruptor estiver ativo, a notificação permanece visível enquanto transmite, e a luz verde da câmara do Android não pode ser escondida por ninguém.</string>
+    <string name="phonecam_lan_switch">Partilhar também por Wi-Fi</string>
+    <string name="phonecam_lan_help">Desativado por predefinição. Enquanto a partilha da câmara estiver ativa, qualquer dispositivo na rede local pode ver a câmara (porta 38999, sem palavra-passe, sem encriptação) se isto estiver ativo. Desative-o quando terminar.</string>
+    <string name="phonecam_state_waiting">A aguardar o computador…</string>
+    <string name="phonecam_state_reconnecting">A aguardar o regresso do computador…</string>
+    <string name="phonecam_state_live">A transmitir para o computador</string>
+    <string name="phonecam_state_error">Partilha da câmara terminou</string>
+    <string name="phonecam_notification_channel">Partilha da câmara</string>
+    <string name="phonecam_notification_title">O PhoneBox está a partilhar a câmara</string>
+    <string name="phonecam_error_gone">O computador desconetou — abra este ecrã novamente para partilhar outra vez</string>
+    <string name="phonecam_error_in_use">Outra aplicação está a usar a câmara</string>
+    <string name="phonecam_error_max_in_use">Aplicações demais estão a usar a câmara</string>
+    <string name="phonecam_error_permission">O PhoneBox não tem permissão para usar a câmara</string>
+    <string name="phonecam_error_nocamera">Este telefone não tem câmara traseira</string>
+    <string name="phonecam_error_setup">Não foi possível configurar a câmara</string>
 </resources>

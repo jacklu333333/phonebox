@@ -70,4 +70,20 @@
     <string name="conn_local_weather">依手機位置顯示天氣</string>
     <string name="conn_local_weather_hint">面板開啟時會將大致位置傳送至 Open-Meteo。無法取得位置時使用已儲存的城市。</string>
     <string name="weather_here">目前位置</string>
+    <string name="phonecam_switch">與電腦分享攝影機</string>
+    <string name="phonecam_help">將這支手機的後置攝影機（橫向，1280×720）串流給電腦上的 PhoneBox 代理。USB 是安全的方式；只有在信任區域網路時才開啟 Wi-Fi 分享。攝影機只在这个開關開啟期間運作，串流時通知保持可見，而且 Android 的綠色攝影機指示燈任何人都無法隱藏。</string>
+    <string name="phonecam_lan_switch">同時透過 Wi-Fi 分享</string>
+    <string name="phonecam_lan_help">預設為關閉。在攝影機分享開啟期間，如果此项開啟，區域網路上的任何裝置都能檢視攝影機（连接埠 38999，無密碼，無加密）。用完後請關閉。</string>
+    <string name="phonecam_state_waiting">等待電腦…</string>
+    <string name="phonecam_state_reconnecting">等待電腦回來…</string>
+    <string name="phonecam_state_live">正在串流到電腦</string>
+    <string name="phonecam_state_error">攝影機分享已停止</string>
+    <string name="phonecam_notification_channel">攝影機分享</string>
+    <string name="phonecam_notification_title">PhoneBox 正在分享攝影機</string>
+    <string name="phonecam_error_gone">电脑已中断——重新開啟此螢幕即可再次分享</string>
+    <string name="phonecam_error_in_use">另一个应用程式正在使用摄影机</string>
+    <string name="phonecam_error_max_in_use">太多应用程式正在使用摄影机</string>
+    <string name="phonecam_error_permission">PhoneBox 没有摄影机权限</string>
+    <string name="phonecam_error_nocamera">这支手机没有后置摄影机</string>
+    <string name="phonecam_error_setup">摄影机设定失败</string>
 </resources>

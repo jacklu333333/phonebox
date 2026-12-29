@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Météo selon la position du téléphone</string>
     <string name="conn_local_weather_hint">Quand le panneau est ouvert, la position approximative est envoyée à Open-Meteo. Sinon, la ville enregistrée sert de solution de repli.</string>
     <string name="weather_here">Position actuelle</string>
+    <string name="phonecam_switch">Partager la caméra avec l\'ordinateur</string>
+    <string name="phonecam_help">Diffuse la caméra arrière de ce téléphone (paysage, 1280×720) vers l\'agent PhoneBox de l\'ordinateur. USB est la voie sûre ; n\'activez le partage Wi-Fi que si vous faites confiance au réseau local. La caméra ne fonctionne que tant que cet interrupteur est activé, la notification reste visible pendant la diffusion, et le voyant vert d\'Android ne peut pas être masqué par personne.</string>
+    <string name="phonecam_lan_switch">Partager aussi en Wi-Fi</string>
+    <string name="phonecam_lan_help">Désactivé par défaut. Lorsque le partage de caméra est activé, tout appareil du réseau local peut voir la caméra (port 38999, sans mot de passe, sans chiffrement) si cela est activé. Désactivez-le une fois terminé.</string>
+    <string name="phonecam_state_waiting">En attente de l\'ordinateur…</string>
+    <string name="phonecam_state_reconnecting">En attente du retour de l\'ordinateur…</string>
+    <string name="phonecam_state_live">Diffusion vers l\'ordinateur</string>
+    <string name="phonecam_state_error">Partage de caméra arrêté</string>
+    <string name="phonecam_notification_channel">Partage de caméra</string>
+    <string name="phonecam_notification_title">PhoneBox partage la caméra</string>
+    <string name="phonecam_error_gone">L\'ordinateur s\'est déconnecté — rouvrez cet écran pour partager à nouveau</string>
+    <string name="phonecam_error_in_use">Une autre application utilise la caméra</string>
+    <string name="phonecam_error_max_in_use">Trop d\'applications utilisent la caméra</string>
+    <string name="phonecam_error_permission">PhoneBox n\'a pas la permission d\'utiliser la caméra</string>
+    <string name="phonecam_error_nocamera">Ce téléphone n\'a pas de caméra arrière</string>
+    <string name="phonecam_error_setup">La caméra n\'a pas pu être configurée</string>
 </resources>

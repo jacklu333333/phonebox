@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Usar la ubicación del teléfono para el tiempo</string>
     <string name="conn_local_weather_hint">Con el panel abierto, se envía la ubicación aproximada a Open-Meteo. Si no está disponible, se usa la ciudad guardada.</string>
     <string name="weather_here">Ubicación actual</string>
+    <string name="phonecam_switch">Compartir la cámara con el ordenador</string>
+    <string name="phonecam_help">Transmite la cámara trasera de este teléfono (apaisada, 1280×720) al agente PhoneBox del ordenador. USB es la vía segura; activa el compartir por Wi-Fi solo si confías en la red local. La cámara solo funciona mientras este interruptor esté activado, la notificación permanece visible mientras se transmite, y la luz verde de la cámara de Android no puede ocultarse.</string>
+    <string name="phonecam_lan_switch">Compartir también por Wi-Fi</string>
+    <string name="phonecam_lan_help">Desactivado de serie. Cuando el compartir cámara está activado, si esto también lo está, cualquier dispositivo de la red local puede ver la cámara (puerto 38999, sin contraseña ni cifrado). Desactívalo al terminar.</string>
+    <string name="phonecam_state_waiting">Esperando al ordenador…</string>
+    <string name="phonecam_state_reconnecting">Esperando el regreso del ordenador…</string>
+    <string name="phonecam_state_live">Transmitiendo al ordenador</string>
+    <string name="phonecam_state_error">Se detuvo el compartir la cámara</string>
+    <string name="phonecam_notification_channel">Compartir cámara</string>
+    <string name="phonecam_notification_title">PhoneBox está compartiendo la cámara</string>
+    <string name="phonecam_error_gone">El ordenador se desconectó — vuelve a abrir esta pantalla para compartir de nuevo</string>
+    <string name="phonecam_error_in_use">Otra aplicación está usando la cámara</string>
+    <string name="phonecam_error_max_in_use">Demasiadas aplicaciones están usando la cámara</string>
+    <string name="phonecam_error_permission">PhoneBox no tiene permiso para usar la cámara</string>
+    <string name="phonecam_error_nocamera">Este teléfono no tiene cámara trasera</string>
+    <string name="phonecam_error_setup">No se pudo configurar la cámara</string>
 </resources>

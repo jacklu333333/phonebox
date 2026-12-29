@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Cuaca sesuai lokasi ponsel</string>
     <string name="conn_local_weather_hint">Saat panel terbuka, perkiraan lokasi dikirim ke Open-Meteo. Jika lokasi tidak tersedia, kota tersimpan digunakan.</string>
     <string name="weather_here">Lokasi saat ini</string>
+    <string name="phonecam_switch">Bagikan kamera ke komputer</string>
+    <string name="phonecam_help">Menyiarkan kamera belakang ponsel ini (lanskap, 1280×720) ke agen PhoneBox di komputer. USB adalah jalur yang aman; aktifkan berbagi Wi-Fi hanya jika kamu mempercayai jaringan lokal. Kamera hanya berjalan selama sakelar ini aktif, notifikasi tetap terlihat selama menyiarkan, dan lampu hijau kamera Android tidak bisa disembunyikan oleh siapa pun.</string>
+    <string name="phonecam_lan_switch">Bagikan juga via Wi-Fi</string>
+    <string name="phonecam_lan_help">Nonaktif secara bawaan. Selama berbagi kamera aktif, perangkat apa pun di jaringan lokal bisa melihat kamera (port 38999, tanpa kata sandi, tanpa enkripsi) jika ini aktif. Matikan saat sudah selesai.</string>
+    <string name="phonecam_state_waiting">Menunggu komputer…</string>
+    <string name="phonecam_state_reconnecting">Menunggu komputer kembali…</string>
+    <string name="phonecam_state_live">Menyiarkan ke komputer</string>
+    <string name="phonecam_state_error">Berbagi kamera berhenti</string>
+    <string name="phonecam_notification_channel">Berbagi kamera</string>
+    <string name="phonecam_notification_title">PhoneBox sedang membagikan kamera</string>
+    <string name="phonecam_error_gone">Komputer terputus — buka layar ini lagi untuk membagikan lagi</string>
+    <string name="phonecam_error_in_use">Aplikasi lain sedang memakai kamera</string>
+    <string name="phonecam_error_max_in_use">Terlalu banyak aplikasi memakai kamera</string>
+    <string name="phonecam_error_permission">PhoneBox tidak punya izin kamera</string>
+    <string name="phonecam_error_nocamera">Ponsel ini tidak punya kamera belakang</string>
+    <string name="phonecam_error_setup">Kamera tidak bisa disetel</string>
 </resources>

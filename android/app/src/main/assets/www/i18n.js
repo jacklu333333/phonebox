@@ -47,6 +47,17 @@
       's.phoneMic.toggle': 'Mute / unmute',
       's.phoneMic.muteNote': 'Mute only silences the mic on this computer; while the phone mic is on, the phone keeps recording. Turn it off to stop recording.',
       's.phoneMic.reconnects': 'reconnected {n}×, last in {ms} ms',
+      // Phone camera
+      's.phoneCam.title': 'Phone camera',
+      's.phoneCam.enable': 'Use the phone\'s camera as a computer webcam',
+      's.phoneCam.hint': 'The PhoneBox app streams the phone\'s camera and the agent decodes it with ffmpeg into a video device, so apps see the phone as a webcam. Camera sharing must be on in the PhoneBox app. LAN sends the video over the local network unencrypted, and works only while LAN sharing is enabled in the app for that session. More options: Advanced › JSON (phoneCam).',
+      's.phoneCam.device': 'Video device',
+      's.phoneCam.source': 'Source',
+      's.phoneCam.source.usb': 'USB (adb)',
+      's.phoneCam.source.lan': 'LAN (Wi-Fi, unencrypted)',
+      's.phoneCam.port': 'LAN port',
+      's.phoneCam.host': 'LAN host',
+      's.phoneCam.stop': 'Stop camera now',
       // Language selector
       'lang.auto': 'Follow system',
       'lang.label': 'Language',

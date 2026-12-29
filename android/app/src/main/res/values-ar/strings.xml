@@ -70,4 +70,20 @@
     <string name="conn_local_weather">طقس موقع الهاتف</string>
     <string name="conn_local_weather_hint">عند فتح اللوحة يُرسل الموقع التقريبي إلى Open-Meteo. تُستخدم المدينة المحفوظة عند تعذر تحديد الموقع.</string>
     <string name="weather_here">الموقع الحالي</string>
+    <string name="phonecam_switch">مشاركة الكاميرا مع الكمبيوتر</string>
+    <string name="phonecam_help">يبث الكاميرا الخلفية لهذا الهاتف (أفقيًا، 1280×720) إلى وكيل PhoneBox على الكمبيوتر. USB هو المسار الآمن؛ شغّل المشاركة عبر Wi-Fi فقط إذا كنت تثق بالشبكة المحلية. تعمل الكاميرا فقط بينما هذا المفتاح مشغّل، ويظل الإشعار ظاهرًا أثناء البث، ولا يمكن لأي شخص إخفاء ضوء الكاميرا الأخضر في Android.</string>
+    <string name="phonecam_lan_switch">المشاركة عبر Wi-Fi أيضًا</string>
+    <string name="phonecam_lan_help">معطّل افتراضيًا. بينما كانت مشاركة الكاميرا مشغّلة، يمكن لأي جهاز على الشبكة المحلية مشاهدة الكاميرا (المنفذ 38999، بدون كلمة مرور، بدون تشفير) عندما يكون هذا مشغّلًا. أوقفه عندما تنتهي.</string>
+    <string name="phonecam_state_waiting">في انتظار الكمبيوتر…</string>
+    <string name="phonecam_state_reconnecting">في انتظار عودة الكمبيوتر…</string>
+    <string name="phonecam_state_live">بث إلى الكمبيوتر</string>
+    <string name="phonecam_state_error">توقفت مشاركة الكاميرا</string>
+    <string name="phonecam_notification_channel">مشاركة الكاميرا</string>
+    <string name="phonecam_notification_title">PhoneBox يشارك الكاميرا</string>
+    <string name="phonecam_error_gone">انقطع الكمبيوتر — افتح هذه الشاشة مرة أخرى للمشاركة مجددًا</string>
+    <string name="phonecam_error_in_use">تطبيق آخر يستخدم الكاميرا</string>
+    <string name="phonecam_error_max_in_use">تطبيقات كثيرة تستخدم الكاميرا</string>
+    <string name="phonecam_error_permission">لا يملك PhoneBox إذن الكاميرا</string>
+    <string name="phonecam_error_nocamera">لا توجد كاميرا خلفية في هذا الهاتف</string>
+    <string name="phonecam_error_setup">تعذّر إعداد الكاميرا</string>
 </resources>

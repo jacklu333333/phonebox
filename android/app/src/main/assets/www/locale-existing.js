@@ -44,6 +44,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "de": {
     "strings": {
+      "s.phoneCam.title": "Telefonkamera",
+      "s.phoneCam.enable": "Die Kamera des Telefons als Webcam des Computers verwenden",
+      "s.phoneCam.hint": "Die PhoneBox-App streamt die Kamera des Telefons, und der Agent dekodiert sie mit ffmpeg in ein Videogerät, sodass Apps das Telefon als Webcam sehen. Die Kamerafreigabe muss in der PhoneBox-App aktiviert sein. LAN überträgt das Video unverschlüsselt über das lokale Netzwerk und funktioniert nur, solange die LAN-Freigabe in der App für diese Sitzung aktiviert ist. Weitere Optionen: Erweitert › JSON (phoneCam).",
+      "s.phoneCam.device": "Videogerät",
+      "s.phoneCam.source": "Quelle",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, unverschlüsselt)",
+      "s.phoneCam.port": "LAN-Port",
+      "s.phoneCam.host": "LAN-Host",
+      "s.phoneCam.stop": "Kamera jetzt stoppen",
+
       "s.llamaswap.title": "llama-swap-Statistiken",
       "s.llamaswap.hint": "Zeigt den lokalen LLM-Router auf einem llama-swap-Widget: welche Modelle geladen sind, die laufenden Anfragen mit ihrer Dauer, heutige Anfragen und Token, sowie die Generierungsgeschwindigkeit (standardmäßig deaktiviert). Nur Zähler, Modellnamen sowie die Kennung und Laufzeit jeder laufenden Anfrage werden an das Telefon gesendet — keine Prompts, Anfragen oder Antworten. Auch die Router-Version und der Zeitpunkt der letzten Anfrage werden gesendet.",
       "s.llamaswap.url": "Serveradresse (leer = aus)",
@@ -1828,6 +1839,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "fr": {
     "strings": {
+      "s.phoneCam.title": "Caméra du téléphone",
+      "s.phoneCam.enable": "Utiliser la caméra du téléphone comme webcam d'ordinateur",
+      "s.phoneCam.hint": "L'application PhoneBox diffuse la caméra du téléphone et l'agent la décode avec ffmpeg dans un périphérique vidéo, pour que les applications voient le téléphone comme une webcam. Le partage de caméra doit être activé dans l'application PhoneBox. LAN envoie la vidéo sur le réseau local sans chiffrement et ne fonctionne que tant que le partage LAN est activé dans l'application pour cette session. Plus d'options : Avancé › JSON (phoneCam).",
+      "s.phoneCam.device": "Périphérique vidéo",
+      "s.phoneCam.source": "Source",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, non chiffré)",
+      "s.phoneCam.port": "Port LAN",
+      "s.phoneCam.host": "Hôte LAN",
+      "s.phoneCam.stop": "Arrêter la caméra maintenant",
+
       "s.llamaswap.title": "Statistiques llama-swap",
       "s.llamaswap.hint": "Afficher le routeur llama-swap dans un widget llama-swap : les modèles chargés, les requêtes en cours avec leur durée, les requêtes et les jetons du jour, et la vitesse de génération (désactivé par défaut). Seuls les compteurs, les noms des modèles, la version du routeur, l'heure de la dernière requête, ainsi que l'identifiant et la durée de chaque requête en cours sont envoyés au téléphone — jamais les prompts, les requêtes ni les réponses.",
       "s.llamaswap.url": "Adresse du serveur (vide = désactivé)",
@@ -3728,6 +3750,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "es": {
     "strings": {
+      "s.phoneCam.title": "Cámara del teléfono",
+      "s.phoneCam.enable": "Usar la cámara del teléfono como webcam del ordenador",
+      "s.phoneCam.hint": "La aplicación PhoneBox transmite la cámara del teléfono y el agente la decodifica con ffmpeg en un dispositivo de vídeo, para que las aplicaciones vean el teléfono como una webcam. El compartir cámara debe estar activado en la aplicación PhoneBox. LAN envía el vídeo por la red local sin cifrar y solo funciona mientras el compartir LAN esté activado en la aplicación para esa sesión. Más opciones: Avanzado › JSON (phoneCam).",
+      "s.phoneCam.device": "Dispositivo de vídeo",
+      "s.phoneCam.source": "Origen",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, sin cifrar)",
+      "s.phoneCam.port": "Puerto LAN",
+      "s.phoneCam.host": "Host LAN",
+      "s.phoneCam.stop": "Detener la cámara ahora",
+
       "s.llamaswap.title": "Estadísticas de llama-swap",
       "s.llamaswap.hint": "Muestra el router LLM local en un widget llama-swap: qué modelos están cargados, las peticiones en curso con su tiempo transcurrido, las peticiones y tokens de hoy, y la velocidad de generación (desactivado por defecto). Solo se envían al teléfono contadores, nombres de modelos y la id y el tiempo transcurrido de cada petición en curso — nunca los prompts, peticiones o respuestas. También se envían la versión del router y la hora de la última petición.",
       "s.llamaswap.url": "Dirección del servidor (vacío = desactivado)",
@@ -5623,6 +5656,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "it": {
     "strings": {
+      "s.phoneCam.title": "Fotocamera del telefono",
+      "s.phoneCam.enable": "Usa la fotocamera del telefono come webcam del computer",
+      "s.phoneCam.hint": "L'app PhoneBox trasmette la fotocamera del telefono e l'agente la decodifica con ffmpeg in un dispositivo video, così le app vedono il telefono come una webcam. La condivisione della fotocamera deve essere attiva nell'app PhoneBox. LAN invia il video sulla rete locale senza crittografia e funziona solo finché la condivisione LAN è attivata nell'app per quella sessione. Altre opzioni: Avanzate › JSON (phoneCam).",
+      "s.phoneCam.device": "Dispositivo video",
+      "s.phoneCam.source": "Origine",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, non cifrata)",
+      "s.phoneCam.port": "Porta LAN",
+      "s.phoneCam.host": "Host LAN",
+      "s.phoneCam.stop": "Arresta la fotocamera ora",
+
       "s.llamaswap.title": "Statistiche llama-swap",
       "s.llamaswap.hint": "Mostra il router LLM locale in un widget llama-swap: quali modelli sono caricati, le richieste in corso con i relativi tempi, le richieste e i token di oggi, e la velocità di generazione (disattivata di default). Solo i contatori, i nomi dei modelli, nonché l'identificativo e il tempo di ogni richiesta in corso vengono inviati al telefono — mai prompt, richieste o risposte. Vengono inviati anche la versione del router e l’ora dell’ultima richiesta.",
       "s.llamaswap.url": "Indirizzo del server (vuoto = disattivato)",
@@ -7407,6 +7451,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "pt": {
     "strings": {
+      "s.phoneCam.title": "Câmara do telefone",
+      "s.phoneCam.enable": "Usar a câmara do telefone como webcam do computador",
+      "s.phoneCam.hint": "A aplicação PhoneBox transmite a câmara do telefone e o agente decodifica-a com ffmpeg num dispositivo de vídeo, para que as aplicações vejam o telefone como uma webcam. A partilha da câmara tem de estar ativa na aplicação PhoneBox. A LAN envia o vídeo pela rede local sem encriptação e só funciona enquanto a partilha LAN estiver ativa na aplicação para essa sessão. Mais opções: Avançado › JSON (phoneCam).",
+      "s.phoneCam.device": "Dispositivo de vídeo",
+      "s.phoneCam.source": "Origem",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, sem encriptação)",
+      "s.phoneCam.port": "Porta LAN",
+      "s.phoneCam.host": "Anfitrião LAN",
+      "s.phoneCam.stop": "Parar a câmara agora",
+
       "s.llamaswap.title": "Estatísticas do llama-swap",
       "s.llamaswap.hint": "Mostra o router LLM local num widget llama-swap: que modelos estão carregados, os pedidos em curso com o seu tempo decorrido, os pedidos e tokens de hoje, e a velocidade de geração (desativado por omissão). Só os contadores, os nomes dos modelos e o identificador e o tempo decorrido de cada pedido em curso são enviados para o telefone — nunca os prompts, pedidos ou respostas. Também são enviados a versão do router e a hora do último pedido.",
       "s.llamaswap.url": "Endereço do servidor (vazio = desativado)",
@@ -9191,6 +9246,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "pt-BR": {
     "strings": {
+      "s.phoneCam.title": "Câmera do telefone",
+      "s.phoneCam.enable": "Usar a câmera do telefone como webcam do computador",
+      "s.phoneCam.hint": "O app PhoneBox transmite a câmera do telefone e o agente a decodifica com ffmpeg em um dispositivo de vídeo, para que os apps vejam o telefone como uma webcam. O compartilhamento da câmera deve estar ativado no app PhoneBox. A LAN envia o vídeo pela rede local sem criptografia e só funciona enquanto o compartilhamento LAN estiver ativado no app para essa sessão. Mais opções: Avançado › JSON (phoneCam).",
+      "s.phoneCam.device": "Dispositivo de vídeo",
+      "s.phoneCam.source": "Origem",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, sem criptografia)",
+      "s.phoneCam.port": "Porta LAN",
+      "s.phoneCam.host": "Host LAN",
+      "s.phoneCam.stop": "Parar a câmera agora",
+
       "s.llamaswap.title": "Estatísticas do llama-swap",
       "s.llamaswap.hint": "Mostra o router LLM local em um widget llama-swap: quais modelos estão carregados, os pedidos em andamento com o tempo decorrido, os pedidos e tokens de hoje, e a velocidade de geração (desativado por padrão). Apenas contadores, nomes de modelos e o id e o tempo decorrido de cada pedido em andamento são enviados para o telefone — nunca prompts, pedidos ou respostas. Também são enviados a versão do roteador e o horário da última requisição.",
       "s.llamaswap.url": "Endereço do servidor (vazio = desativado)",
@@ -9481,6 +9547,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "nl": {
     "strings": {
+      "s.phoneCam.title": "Telefooncamera",
+      "s.phoneCam.enable": "Gebruik de camera van de telefoon als webcam van de computer",
+      "s.phoneCam.hint": "De PhoneBox-app streamt de camera van de telefoon en de agent decodeert die met ffmpeg naar een videotoestel, zodat apps de telefoon als webcam zien. Cameradelen moet in de PhoneBox-app aanstaan. LAN stuurt het video onversleuteld over het lokale netwerk en werkt alleen zolang LAN-delen in de app voor deze sessie aanstaat. Meer opties: Geavanceerd › JSON (phoneCam).",
+      "s.phoneCam.device": "Videotoestel",
+      "s.phoneCam.source": "Bron",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (wifi, onversleuteld)",
+      "s.phoneCam.port": "LAN-poort",
+      "s.phoneCam.host": "LAN-host",
+      "s.phoneCam.stop": "Camera nu stoppen",
+
       "s.llamaswap.title": "llama-swap-statistieken",
       "s.llamaswap.hint": "Toont de lokale LLM-router in een llama-swap-widget: welke modellen geladen zijn, de actieve verzoeken met hun duur, de verzoeken en tokens van vandaag, en de generatiesnelheid (standaard uit). Alleen tellers, modelnamen en de id en de duur van elk actief verzoek worden naar de telefoon gestuurd — nooit prompts, verzoeken of antwoorden. Ook de routerversie en het tijdstip van het laatste verzoek worden verstuurd.",
       "s.llamaswap.url": "Serveradres (leeg = uit)",
@@ -11264,6 +11341,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "pl": {
     "strings": {
+      "s.phoneCam.title": "Aparat telefonu",
+      "s.phoneCam.enable": "Używaj aparatu telefonu jako kamery internetowej komputera",
+      "s.phoneCam.hint": "Aplikacja PhoneBox przesyła obraz z aparatu telefonu, a agent dekoduje go przez ffmpeg do urządzenia wideo, dzięki czemu aplikacje widzą telefon jako kamerę internetową. Udostępnianie aparatu musi być włączone w aplikacji PhoneBox. LAN przesyła wideo po sieci lokalnej bez szyfrowania i działa tylko wtedy, gdy udostępnianie LAN jest włączone w aplikacji dla tej sesji. Więcej opcji: Zaawansowane › JSON (phoneCam).",
+      "s.phoneCam.device": "Urządzenie wideo",
+      "s.phoneCam.source": "Źródło",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, bez szyfrowania)",
+      "s.phoneCam.port": "Port LAN",
+      "s.phoneCam.host": "Host LAN",
+      "s.phoneCam.stop": "Zatrzymaj aparat teraz",
+
       "s.llamaswap.title": "Statystyki llama-swap",
       "s.llamaswap.hint": "Pokaż lokalny router LLM na widgetzie llama-swap: które modele są załadowane, trwające żądania z czasem trwania, żądania i tokeny z dziś, a także prędkość generowania (domyślnie wyłączone). Na telefon trafiają tylko liczniki, nazwy modeli oraz identyfikator i czas trwania każdego trwającego żądania — nigdy prompty, żądania ani odpowiedzi. Wysyłana jest też wersja routera i czas ostatniego żądania.",
       "s.llamaswap.url": "Adres serwera (puste = wyłączone)",
@@ -13047,6 +13135,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "ru": {
     "strings": {
+      "s.phoneCam.title": "Камера телефона",
+      "s.phoneCam.enable": "Использовать камеру телефона как веб-камеру компьютера",
+      "s.phoneCam.hint": "Приложение PhoneBox транслирует камеру телефона, а агент декодирует её через ffmpeg в видеоустройство, поэтому приложения видят телефон как веб-камеру. Обмен камерой должен быть включён в приложении PhoneBox. LAN передаёт видео по локальной сети без шифрования и работает только пока обмен по LAN включён в приложении для этого сеанса. Другие параметры: Дополнительно › JSON (phoneCam).",
+      "s.phoneCam.device": "Видеоустройство",
+      "s.phoneCam.source": "Источник",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, без шифрования)",
+      "s.phoneCam.port": "Порт LAN",
+      "s.phoneCam.host": "Хост LAN",
+      "s.phoneCam.stop": "Остановить камеру сейчас",
+
       "s.llamaswap.title": "Статистика llama-swap",
       "s.llamaswap.hint": "Показывает локальный LLM-роутер на виджете llama-swap: какие модели загружены, текущие запросы с их длительностью, запросы и токены за сегодня, а также скорость генерации (выключено по умолчанию). На телефон отправляются только счётчики, названия моделей, а также идентификатор и длительность каждого текущего запроса — никогда промпты, запросы и ответы. Также отправляются версия роутера и время последнего запроса.",
       "s.llamaswap.url": "Адрес сервера (пусто = выкл.)",
@@ -14950,6 +15049,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "el": {
     "strings": {
+      "s.phoneCam.title": "Κάμερα τηλεφώνου",
+      "s.phoneCam.enable": "Χρήση της κάμερας του τηλεφώνου ως webcam του υπολογιστή",
+      "s.phoneCam.hint": "Η εφαρμογή PhoneBox μεταδίδει την κάμερα του τηλεφώνου και ο πράκτορας την αποκωδικοποιεί με ffmpeg σε συσκευή βίντεο, ώστε οι εφαρμογές να βλέπουν το τηλέφωνο ως webcam. Η κοινή χρήση κάμερας πρέπει να είναι ενεργή στην εφαρμογή PhoneBox. Το LAN στέλνει το βίντεο στο τοπικό δίκτυο χωρίς κρυπτογράφηση και λειτουργεί μόνο όσο η κοινή χρήση LAN είναι ενεργοποιημένη στην εφαρμογή για αυτή τη συνεδρία. Περισσότερες επιλογές: Γειαμένα › JSON (phoneCam).",
+      "s.phoneCam.device": "Συσκευή βίντεο",
+      "s.phoneCam.source": "Πηγή",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, χωρίς κρυπτογράφηση)",
+      "s.phoneCam.port": "Θύρα LAN",
+      "s.phoneCam.host": "Κεντρικός LAN",
+      "s.phoneCam.stop": "Διακοπή κάμερας τώρα",
+
       "s.llamaswap.title": "Στατιστικά llama-swap",
       "s.llamaswap.hint": "Εμφανίζει τον τοπικό δρομολογητή LLM σε ένα widget llama-swap: ποια μοντέλα είναι φορτωμένα, οι αιτήσεις που βρίσκονται εν εξελίξει με τον χρόνο που έχουν πάρει, οι αιτήσεις και τα tokens για σήμερα, και η ταχύτητα παραγωγής (απενεργοποιημένο κατά προεπιλογή). Στο τηλέφωνο αποστέλλονται μόνο μετρητές, ονόματα μοντέλων, και το id και ο χρόνος κάθε ενεργής αίτησης — ποτέ prompts, αιτήσεις ή απαντήσεις. Αποστέλλονται επίσης η έκδοση του δρομολογητή και η ώρα του τελευταίου αιτήματος.",
       "s.llamaswap.url": "Διεύθυνση διακομιστή (κενή = απενεργοποίηση)",
@@ -15548,6 +15658,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "vi": {
     "strings": {
+      "s.phoneCam.title": "Camera điện thoại",
+      "s.phoneCam.enable": "Dùng camera điện thoại làm webcam máy tính",
+      "s.phoneCam.hint": "Ứng dụng PhoneBox truyền camera của điện thoại và tác nhân giải mã nó bằng ffmpeg thành thiết bị video, để các ứng dụng xem điện thoại như một webcam. Chia sẻ camera phải bật trong ứng dụng PhoneBox. LAN gửi video qua mạng cục bộ không mã hóa và chỉ hoạt động khi chia sẻ LAN được bật trong ứng dụng cho phiên đó. Tùy chọn khác: Nâng cao › JSON (phoneCam).",
+      "s.phoneCam.device": "Thiết bị video",
+      "s.phoneCam.source": "Nguồn",
+      "s.phoneCam.source.usb": "USB (adb, an toàn)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, không mã hóa)",
+      "s.phoneCam.port": "Cổng LAN",
+      "s.phoneCam.host": "Máy chủ LAN",
+      "s.phoneCam.stop": "Dừng camera ngay",
+
       "s.llamaswap.title": "Thống kê llama-swap",
       "s.llamaswap.hint": "Hiển thị bộ định tuyến LLM cục bộ trên widget llama-swap: mô hình nào đang tải, các yêu cầu đang chạy kèm thời gian đã chạy, yêu cầu và token hôm nay, cùng tốc độ sinh (tắt theo mặc định). Chỉ bộ đếm, tên mô hình, cùng id và thời gian của mỗi yêu cầu đang chạy được gửi lên điện thoại — không bao giờ gửi prompt, yêu cầu hay phản hồi. Phiên bản bộ định tuyến và thời điểm yêu cầu cuối cùng cũng được gửi.",
       "s.llamaswap.url": "Địa chỉ máy chủ (trống = tắt)",
@@ -16145,6 +16266,17 @@ window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   },
   "zh": {
     "strings": {
+      "s.phoneCam.title": "手机摄像头",
+      "s.phoneCam.enable": "将手机摄像头用作电脑摄像头",
+      "s.phoneCam.hint": "PhoneBox 应用串流手机摄像头，代理用 ffmpeg 将其解码为视频设备，因此应用会把手机看作摄像头。PhoneBox 应用中必须开启摄像头共享。LAN 通过本地网络不加密地传输视频，且仅在本次会话中于应用内开启 LAN 共享时生效。更多选项：高级 › JSON (phoneCam)。",
+      "s.phoneCam.device": "视频设备",
+      "s.phoneCam.source": "来源",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi，不加密)",
+      "s.phoneCam.port": "LAN 端口",
+      "s.phoneCam.host": "LAN 主机",
+      "s.phoneCam.stop": "立即停止摄像头",
+
       "s.llamaswap.title": "llama-swap 统计",
       "s.llamaswap.hint": "在 llama-swap 小组件中显示已加载的模型、进行中的请求及耗时、今日请求数和 Token 数，以及生成速度（默认关闭）。手机只接收计数、模型名称、路由器版本、上次请求时间，以及每项进行中请求的 ID 和耗时。提示词、请求内容和响应内容不会发送到手机。",
       "s.llamaswap.url": "服务器地址（留空 = 关闭）",

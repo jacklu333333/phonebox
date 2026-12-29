@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ar": {
     "strings": {
+      "s.phoneCam.title": "كاميرا الهاتف",
+      "s.phoneCam.enable": "استخدام كاميرا الهاتف ككاميرا ويب للكمبيوتر",
+      "s.phoneCam.hint": "يبث تطبيق PhoneBox كاميرا الهاتف ويقوم الوكيل بفك ترميزها عبر ffmpeg إلى جهاز فيديو، لترى التطبيقات الهاتف ككاميرا ويب. يجب أن تكون مشاركة الكاميرا مفعّلة في تطبيق PhoneBox. ترسل LAN الفيديو عبر الشبكة المحلية دون تشفير وتعمل فقط طالما كانت مشاركة LAN مفعّلة في التطبيق لتلك الجلسة. خيارات أخرى: متقدم › JSON (phoneCam).",
+      "s.phoneCam.device": "جهاز فيديو",
+      "s.phoneCam.source": "المصدر",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi، بدون تشفير)",
+      "s.phoneCam.port": "منفذ LAN",
+      "s.phoneCam.host": "مضيف LAN",
+      "s.phoneCam.stop": "إيقاف الكاميرا الآن",
+
       "s.approvals.dshHint": "لا يملك DSH ملف خطاف: ثبّت إضافة phone-bridge في DSH ثم فعّل هذا. يُسأل اعتماد الحاسوب والهاتف في الوقت نفسه، ويفوز أول رد؛ وبدون هاتف أو بدون رد يسأل DSH في نافذة الموافقة الخاصة به. طلب DSH لا يحمل أمرًا أو ملفًا، لذا يعرض الهاتف الأداة وسبب DSH فقط: السماح هناك يوافق دون إظهار ما سيُنفَّذ.",
       "s.approvals.dshTimeout": "ثوانٍ للرد قبل أن تتولى موافقة DSH (يُسأل الحاسوب والهاتف في الوقت نفسه؛ ويفوز أول رد)",
       "s.approvals.dshTimeoutHint": "للإضافة حدها الخاص (timeoutMs، 80 ثانية افتراضيًا): قيمة أكبر هنا لا تُبقي الهاتف قادرًا على الرد بعدها.",

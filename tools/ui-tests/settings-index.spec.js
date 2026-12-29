@@ -18,8 +18,9 @@ test('the index groups every general setting under its area', async ({ page }) =
   // a floor, so a card that disappears from the page is still noticed
   expect(await cardCount(page)).toBeGreaterThanOrEqual(44);
   await expect(generalCards(page)).toHaveCount(await cardCount(page));
-  // One row per card in the DOM, and each row sits in the area its card declares.
-  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(10);
+  // One row per card in the DOM, and each row sits in the area its card declares. The Phone camera card
+  // (settings › device) makes it 11.
+  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(11);
   await expect(page.locator('#nav a[data-slug="night"]')).toBeVisible();
   await expect(page.locator('#nav .idx-group[data-area="system"] a[data-slug="localPort"]')).toHaveCount(1);
 });

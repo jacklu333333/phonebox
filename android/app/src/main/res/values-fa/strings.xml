@@ -70,4 +70,20 @@
     <string name="conn_local_weather">آب‌وهوا بر اساس مکان گوشی</string>
     <string name="conn_local_weather_hint">وقتی پنل باز است مکان تقریبی به Open-Meteo فرستاده می‌شود. اگر مکان در دسترس نباشد از شهر ذخیره‌شده استفاده می‌شود.</string>
     <string name="weather_here">مکان فعلی</string>
+    <string name="phonecam_switch">هم‌رسانی دوربین با رایانه</string>
+    <string name="phonecam_help">دوربین پشت این گوشی را (افقی، 1280×720) به عامل PhoneBox روی رایانه پخش می‌کند. USB مسیر امن است؛ هم‌رسانی از طریق Wi-Fi را فقط وقتی روشن کنید که به شبکه محلی اعتماد دارید. دوربین فقط تا زمانی که این کلید روشن است کار می‌کند، اعلان هنگام پخش نمایان می‌ماند، و هیچ‌کس نمی‌تواند چراغ سبز دوربین در اندروید را پنهان کند.</string>
+    <string name="phonecam_lan_switch">هم‌رسانی از طریق Wi-Fi نیز</string>
+    <string name="phonecam_lan_help">به‌طور پیش‌فرض خاموش. وقتی هم‌رسانی دوربین روشن است، هر دستگاهی در شبکه محلی می‌تواند دوربین را ببیند (پورت 38999، بدون گذرواژه، بدون رمزنگاری) اگر این روشن باشد. پس از پایان، آن را خاموش کنید.</string>
+    <string name="phonecam_state_waiting">در انتظار رایانه…</string>
+    <string name="phonecam_state_reconnecting">در انتظار بازگشت رایانه…</string>
+    <string name="phonecam_state_live">در حال پخش به رایانه</string>
+    <string name="phonecam_state_error">هم‌رسانی دوربین متوقف شد</string>
+    <string name="phonecam_notification_channel">هم‌رسانی دوربین</string>
+    <string name="phonecam_notification_title">PhoneBox در حال هم‌رسانی دوربین است</string>
+    <string name="phonecam_error_gone">رایانه قطع شد — برای هم‌رسانی دوباره، این صفحه را باز کنید</string>
+    <string name="phonecam_error_in_use">برنامه دیگری در حال استفاده از دوربین است</string>
+    <string name="phonecam_error_max_in_use">برنامه‌های زیادی از دوربین استفاده می‌کنند</string>
+    <string name="phonecam_error_permission">PhoneBox مجوز دوربین ندارد</string>
+    <string name="phonecam_error_nocamera">این گوشی دوربین پشت ندارد</string>
+    <string name="phonecam_error_setup">دوربین راه‌اندازی نشد</string>
 </resources>

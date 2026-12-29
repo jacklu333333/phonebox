@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Погода по местоположению телефона</string>
     <string name="conn_local_weather_hint">Пока панель открыта, примерные координаты отправляются в Open-Meteo. Если они недоступны, используется сохранённый город.</string>
     <string name="weather_here">Текущее местоположение</string>
+    <string name="phonecam_switch">Делиться камерой с компьютером</string>
+    <string name="phonecam_help">Транслирует заднюю камеру этого телефона (горизонтально, 1280×720) агенту PhoneBox на компьютере. USB — безопасный путь; включайте обмен по Wi-Fi, только если доверяете локальной сети. Камера работает только пока этот переключатель включён, уведомление остаётся видимым во время трансляции, а зелёный индикатор камеры Android никто не может скрыть.</string>
+    <string name="phonecam_lan_switch">Делиться также по Wi-Fi</string>
+    <string name="phonecam_lan_help">По умолчанию выключено. Когда обмен камерой включён, любое устройство в локальной сети может видеть камеру (порт 38999, без пароля, без шифрования), если это включено. Выключите, когда закончите.</string>
+    <string name="phonecam_state_waiting">Ожидание компьютера…</string>
+    <string name="phonecam_state_reconnecting">Ожидание возвращения компьютера…</string>
+    <string name="phonecam_state_live">Трансляция на компьютер</string>
+    <string name="phonecam_state_error">Обмен камерой остановлен</string>
+    <string name="phonecam_notification_channel">Обмен камерой</string>
+    <string name="phonecam_notification_title">PhoneBox делится камерой</string>
+    <string name="phonecam_error_gone">Компьютер отключился — откройте этот экран ещё раз, чтобы поделиться снова</string>
+    <string name="phonecam_error_in_use">Другое приложение использует камеру</string>
+    <string name="phonecam_error_max_in_use">Слишком много приложений используют камеру</string>
+    <string name="phonecam_error_permission">У PhoneBox нет разрешения на камеру</string>
+    <string name="phonecam_error_nocamera">У этого телефона нет задней камеры</string>
+    <string name="phonecam_error_setup">Не удалось настроить камеру</string>
 </resources>

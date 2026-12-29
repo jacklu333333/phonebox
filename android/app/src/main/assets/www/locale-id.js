@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "id": {
     "strings": {
+      "s.phoneCam.title": "Kamera ponsel",
+      "s.phoneCam.enable": "Gunakan kamera ponsel sebagai webcam komputer",
+      "s.phoneCam.hint": "Aplikasi PhoneBox menyiarkan kamera ponsel dan agen mendekodenya dengan ffmpeg menjadi perangkat video, sehingga aplikasi melihat ponsel sebagai webcam. Berbagi kamera harus aktif di aplikasi PhoneBox. LAN mengirim video melalui jaringan lokal tanpa enkripsi dan hanya berfungsi selama berbagi LAN diaktifkan di aplikasi untuk sesi itu. Opsi lain: Lanjutan › JSON (phoneCam).",
+      "s.phoneCam.device": "Perangkat video",
+      "s.phoneCam.source": "Sumber",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, tanpa enkripsi)",
+      "s.phoneCam.port": "Port LAN",
+      "s.phoneCam.host": "Host LAN",
+      "s.phoneCam.stop": "Hentikan kamera sekarang",
+
       "s.approvals.dshHint": "DSH tidak punya berkas hook: pasang plugin phone-bridge di DSH dan aktifkan ini. Persetujuan komputer sendiri dan ponsel ditanyakan bersamaan, dan jawaban pertama yang menang; tanpa ponsel, atau tanpa jawaban, DSH bertanya di jendela persetujuannya sendiri. Permintaan DSH tidak membawa perintah atau berkas, jadi ponsel hanya menampilkan alat dan alasan dari DSH: Izinkan di sana menyetujui tanpa menunjukkan apa yang akan dijalankan.",
       "s.approvals.dshTimeout": "Detik untuk menjawab sebelum persetujuan DSH sendiri mengambil alih (komputer dan ponsel ditanyakan bersamaan; jawaban pertama yang menang)",
       "s.approvals.dshTimeoutHint": "Plugin punya batasnya sendiri (timeoutMs, 80 detik secara bawaan): nilai lebih besar di sini tidak membuat ponsel bisa menjawab lebih lama.",

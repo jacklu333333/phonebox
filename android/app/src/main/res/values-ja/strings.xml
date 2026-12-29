@@ -70,4 +70,20 @@
     <string name="conn_local_weather">スマートフォンの現在地の天気を表示</string>
     <string name="conn_local_weather_hint">パネルを開いている間、Open-Meteo におおよその位置を送信します。位置が不明な場合は保存した都市を使用します。</string>
     <string name="weather_here">現在地</string>
+    <string name="phonecam_switch">カメラをパソコンと共有</string>
+    <string name="phonecam_help">このスマートフォンの背面カメラ（横向き、1280×720）をパソコン上の PhoneBox エージェントへ配信します。USB が安全な方法です。ローカル ネットワークを信頼できる場合だけ、Wi-Fi 共有を-OA にしてください。カメラはこのスイッチが-OA している间だけ动作し、配信中は通知が常に表示されます。Android の緑色カメラ表示灯は誰にも隠せません。</string>
+    <string name="phonecam_lan_switch">Wi-Fi でも共有する</string>
+    <string name="phonecam_lan_help">デフォルトではオフです。カメラ共有がオンの间、この项目がオンならローカル ネットワーク内の是谁でもカメラを见られます（ポート 38999、パスワードなし、暗号化なし）。终わったらオフにして ください。</string>
+    <string name="phonecam_state_waiting">电脑を待っています…</string>
+    <string name="phonecam_state_reconnecting">电脑の戻りを待っています…</string>
+    <string name="phonecam_state_live">电脑へ配信中</string>
+    <string name="phonecam_state_error">カメラ共有が停止しました</string>
+    <string name="phonecam_notification_channel">カメラ共有</string>
+    <string name="phonecam_notification_title">PhoneBox がカメラを共有しています</string>
+    <string name="phonecam_error_gone">电脑が切断されました — この画面を开き直してもう一度共有できます</string>
+    <string name="phonecam_error_in_use">别のアプリがカメラを使用しています</string>
+    <string name="phonecam_error_max_in_use">多すぎるアプリがカメラを使用しています</string>
+    <string name="phonecam_error_permission">PhoneBox にカメラの権限がありません</string>
+    <string name="phonecam_error_nocamera">この手机には背面カメラがありません</string>
+    <string name="phonecam_error_setup">カメラを设定 できませんでした</string>
 </resources>

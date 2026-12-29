@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "ro": {
     "strings": {
+      "s.phoneCam.title": "Camera telefonului",
+      "s.phoneCam.enable": "Folosește camera telefonului ca webcamera computerului",
+      "s.phoneCam.hint": "Aplicația PhoneBox transmite camera telefonului, iar agentul o decodifică cu ffmpeg într-un dispozitiv video, astfel încât aplicațiile să vadă telefonul ca pe o webcameră. Partajarea camerei trebuie să fie activă în aplicația PhoneBox. LAN trimite video-ul pe rețeaua locală fără criptare și funcționează doar cât timp partajarea LAN este activată în aplicație pentru acea sesiune. Mai multe opțiuni: Avansat › JSON (phoneCam).",
+      "s.phoneCam.device": "Dispozitiv video",
+      "s.phoneCam.source": "Sursă",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, fără criptare)",
+      "s.phoneCam.port": "Port LAN",
+      "s.phoneCam.host": "Gazdă LAN",
+      "s.phoneCam.stop": "Oprește camera acum",
+
       "s.approvals.dshHint": "DSH nu are fișier hook: instalează pluginul phone-bridge în DSH și activează asta. Aprobarea computerului și telefonul sunt întrebate în același timp, iar primul răspuns câștigă; fără telefon sau fără răspuns, DSH întreabă în propria fereastră de aprobare. Cererea DSH nu conține comandă sau fișier, așa că telefonul arată doar instrumentul și motivul DSH: Permite acolo aprobă fără a arăta ce va rula.",
       "s.approvals.dshTimeout": "Secunde pentru răspuns înainte ca aprobarea DSH să preia (computerul și telefonul sunt întrebate în același timp; primul răspuns câștigă)",
       "s.approvals.dshTimeoutHint": "Pluginul are propria limită (timeoutMs, 80 de secunde implicit): o valoare mai mare aici nu ține telefonul capabil să răspundă mai mult.",

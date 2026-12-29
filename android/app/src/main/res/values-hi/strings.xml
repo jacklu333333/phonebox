@@ -70,4 +70,20 @@
     <string name="conn_local_weather">फ़ोन की जगह के अनुसार मौसम</string>
     <string name="conn_local_weather_hint">पैनल खुला होने पर अनुमानित स्थान Open-Meteo को भेजा जाता है। स्थान न मिलने पर सहेजे गए शहर का मौसम दिखता है।</string>
     <string name="weather_here">वर्तमान स्थान</string>
+    <string name="phonecam_switch">कैमरा कंप्यूटर के साथ साझा करें</string>
+    <string name="phonecam_help">इस फ़ोन का पिछला कैमरा (लैंडस्केप, 1280×720) कंप्यूटर पर PhoneBox एजेंट को स्ट्रीम करता है। USB सुरक्षित रास्ता है; Wi-Fi साझाकरण केवल तभी चालू करें जब आप स्थानीय नेटवर्क पर भरोसा करते हैं। कैमरा केवल तब तक चलता है जब तक यह स्विच चालू है, स्ट्रीमिंग के दौरान सूचना दिखाई रहती है, और Android की हरी कैमरा बत्ती को कोई छिपा नहीं सकता।</string>
+    <string name="phonecam_lan_switch">Wi-Fi से भी साझा करें</string>
+    <string name="phonecam_lan_help">डिफ़ॉल्ट रूप से बंद। कैमरा साझाकरण चालू रहते हुए, स्थानीय नेटवर्क पर कोई भी डिवाइस कैमरा देख सकता है (पोर्ट 38999, कोई पासवर्ड नहीं, कोई एन्क्रिप्शन नहीं) यदि यह चालू है। समाप्त होने पर इसे बंद कर दें।</string>
+    <string name="phonecam_state_waiting">कंप्यूटर की प्रतीक्षा…</string>
+    <string name="phonecam_state_reconnecting">कंप्यूटर के लौटने की प्रतीक्षा…</string>
+    <string name="phonecam_state_live">कंप्यूटर पर स्ट्रीम हो रहा है</string>
+    <string name="phonecam_state_error">कैमरा साझाकरण रुक गया</string>
+    <string name="phonecam_notification_channel">कैमरा साझाकरण</string>
+    <string name="phonecam_notification_title">PhoneBox कैमरा साझा कर रहा है</string>
+    <string name="phonecam_error_gone">कंप्यूटर कट गया — दोबारा साझा करने के लिए यह स्क्रीन फिर खोलें</string>
+    <string name="phonecam_error_in_use">कोई और ऐप कैमरा उपयोग कर रहा है</string>
+    <string name="phonecam_error_max_in_use">बहुत सारे ऐप कैमरा उपयोग कर रहे हैं</string>
+    <string name="phonecam_error_permission">PhoneBox के पास कैमरे की अनुमति नहीं है</string>
+    <string name="phonecam_error_nocamera">इस फ़ोन में पिछला कैमरा नहीं है</string>
+    <string name="phonecam_error_setup">कैमरा सेट नहीं हो सका</string>
 </resources>

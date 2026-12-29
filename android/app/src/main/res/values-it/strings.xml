@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Meteo in base alla posizione del telefono</string>
     <string name="conn_local_weather_hint">Con il pannello aperto, la posizione approssimativa viene inviata a Open-Meteo. Se non disponibile, si usa la città salvata.</string>
     <string name="weather_here">Posizione attuale</string>
+    <string name="phonecam_switch">Condividi la fotocamera con il computer</string>
+    <string name="phonecam_help">Trasmette la fotocamera posteriore di questo telefono (orizzontale, 1280×720) all\'agente PhoneBox del computer. USB è la via sicura; attiva la condivisione Wi-Fi solo se ti fidi della rete locale. La fotocamera funziona solo finché questo interruttore è attivo, la notifica resta visibile durante la trasmissione e la spia verde della fotocamera di Android non può essere nascosta da nessuno.</string>
+    <string name="phonecam_lan_switch">Condividi anche via Wi-Fi</string>
+    <string name="phonecam_lan_help">Disattivata per impostazione predefinita. Mentre la condivisione della fotocamera è attiva, qualsiasi dispositivo della rete locale può guardare la fotocamera (porta 38999, senza password, senza crittografia) se questa è attiva. Disattivala quando hai finito.</string>
+    <string name="phonecam_state_waiting">In attesa del computer…</string>
+    <string name="phonecam_state_reconnecting">In attesa del ritorno del computer…</string>
+    <string name="phonecam_state_live">Trasmissione al computer</string>
+    <string name="phonecam_state_error">Condivisione della fotocamera interrotta</string>
+    <string name="phonecam_notification_channel">Condivisione fotocamera</string>
+    <string name="phonecam_notification_title">PhoneBox sta condividendo la fotocamera</string>
+    <string name="phonecam_error_gone">Il computer si è disconnesso — riapri questa schermata per condividere di nuovo</string>
+    <string name="phonecam_error_in_use">Un\'altra app sta usando la fotocamera</string>
+    <string name="phonecam_error_max_in_use">Troppe app stanno usando la fotocamera</string>
+    <string name="phonecam_error_permission">PhoneBox non ha l\'autorizzazione a usare la fotocamera</string>
+    <string name="phonecam_error_nocamera">Questo telefono non ha una fotocamera posteriore</string>
+    <string name="phonecam_error_setup">Impossibile configurare la fotocamera</string>
 </resources>

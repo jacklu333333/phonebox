@@ -72,4 +72,20 @@
     <string name="conn_local_weather">Καιρός στην τοποθεσία του κινητού</string>
     <string name="conn_local_weather_hint">Με ανοιχτό τον πίνακα στέλνεται η κατά προσέγγιση τοποθεσία στο Open-Meteo. Αν δεν είναι διαθέσιμη, χρησιμοποιείται η αποθηκευμένη πόλη.</string>
     <string name="weather_here">Τρέχουσα τοποθεσία</string>
+    <string name="phonecam_switch">Κοινή χρήση της κάμερας με τον υπολογιστή</string>
+    <string name="phonecam_help">Ροή της πίσω κάμερας αυτού του τηλεφώνου (οριζόντια, 1280×720) στον πράκτορα PhoneBox στον υπολογιστή. Το USB είναι ο ασφαλής δρόμος· ενεργοποιήete τη κοινή χρήση Wi-Fi μόνο όταν εμπιστεύεστε το τοπικό δίκτυο. Η κάμερα λειτουργεί μόνο όσο είναι ενεργοποιημένος αυτός ο διακόπτης, η ειδοποίηση παραμένει ορατή κατά τη ροή, και το πράσινο φως κάμερας των Android δεν μπορεί να κρυφεί από κανέναν.</string>
+    <string name="phonecam_lan_switch">Κοινή χρήση και μέσω Wi-Fi</string>
+    <string name="phonecam_lan_help">Ανενεργό από προεπιλογή. Όσο η κοινή χρήση κάμερας είναι ενεργή, οποιαδήποτε συσκευή στο τοπικό δίκτυο μπορεί να βλέπει την κάμερα (θύρα 38999, χωρίς κωδικό, χωρίς κρυπτογράφηση) όταν αυτό είναι ενεργοποιημένο. Απενεργοποιήete το όταν τελειώσετε.</string>
+    <string name="phonecam_state_waiting">Αναμονή για τον υπολογιστή…</string>
+    <string name="phonecam_state_reconnecting">Αναμονή για την επιστροφή του υπολογιστή…</string>
+    <string name="phonecam_state_live">Ροή προς τον υπολογιστή</string>
+    <string name="phonecam_state_error">Η κοινή χρήση κάμερας σταμάτησε</string>
+    <string name="phonecam_notification_channel">Κοινή χρήση κάμερας</string>
+    <string name="phonecam_notification_title">Το PhoneBox μοιράζεται την κάμερα</string>
+    <string name="phonecam_error_gone">Ο υπολογιστής αποσυνδέθηκε — ανοίξτε αυτή την οθόνη ξανά για να μοιραστείτε ξανά</string>
+    <string name="phonecam_error_in_use">Μια άλλη εφαρμογή χρησιμοποιεί την κάμερα</string>
+    <string name="phonecam_error_max_in_use">Πάρα πολλές εφαρμογές χρησιμοποιούν την κάμερα</string>
+    <string name="phonecam_error_permission">Το PhoneBox δεν έχει άδεια για την κάμερα</string>
+    <string name="phonecam_error_nocamera">Αυτό το τηλέφωνο δεν έχει πίσω κάμερα</string>
+    <string name="phonecam_error_setup">Δεν ήταν δυνατή η ρύθμιση της κάμερας</string>
 </resources>

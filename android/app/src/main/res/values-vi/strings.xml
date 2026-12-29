@@ -72,4 +72,20 @@
     <string name="conn_local_weather">Thời tiết theo vị trí điện thoại</string>
     <string name="conn_local_weather_hint">Khi bảng mở, vị trí gần đúng được gửi đến Open-Meteo. Nếu không có vị trí, ứng dụng dùng thành phố đã lưu.</string>
     <string name="weather_here">Vị trí hiện tại</string>
+    <string name="phonecam_switch">Chia sẻ camera với máy tính</string>
+    <string name="phonecam_help">Truyền hình ảnh từ camera sau của điện thoại này (ngang, 1280×720) tới tác nhân PhoneBox trên máy tính. USB là cách an toàn; chỉ bật chia sẻ Wi-Fi nếu bạn tin cậy mạng cục bộ. Camera chỉ chạy khi công tắc này bật, thông báo luôn hiện trong lúc truyền, và đèn camera xanh của Android không ai có thể ẩn đi.</string>
+    <string name="phonecam_lan_switch">Cũng chia sẻ qua Wi-Fi</string>
+    <string name="phonecam_lan_help">Tắt theo mặc định. Khi đang chia sẻ camera, bất kỳ thiết bị nào trong mạng cục bộ đều có thể xem camera (cổng 38999, không mật khẩu, không mã hóa) nếu mục này được bật. Tắt đi khi bạn xong.</string>
+    <string name="phonecam_state_waiting">Đang chờ máy tính…</string>
+    <string name="phonecam_state_reconnecting">Đang chờ máy tính quay lại…</string>
+    <string name="phonecam_state_live">Đang truyền tới máy tính</string>
+    <string name="phonecam_state_error">Đã dừng chia sẻ camera</string>
+    <string name="phonecam_notification_channel">Chia sẻ camera</string>
+    <string name="phonecam_notification_title">PhoneBox đang chia sẻ camera</string>
+    <string name="phonecam_error_gone">Máy tính đã ngắt kết nối — mở lại màn hình này để chia sẻ lần nữa</string>
+    <string name="phonecam_error_in_use">Một ứng dụng khác đang dùng camera</string>
+    <string name="phonecam_error_max_in_use">Quá nhiều ứng dụng đang dùng camera</string>
+    <string name="phonecam_error_permission">PhoneBox không có quyền dùng camera</string>
+    <string name="phonecam_error_nocamera">Điện thoại này không có camera sau</string>
+    <string name="phonecam_error_setup">Không thể thiết lập camera</string>
 </resources>

@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Pogoda według lokalizacji telefonu</string>
     <string name="conn_local_weather_hint">Gdy panel jest otwarty, przybliżona lokalizacja trafia do Open-Meteo. Jeśli jest niedostępna, używane jest zapisane miasto.</string>
     <string name="weather_here">Bieżąca lokalizacja</string>
+    <string name="phonecam_switch">Udostępnij kamerę komputerowi</string>
+    <string name="phonecam_help">Przesyła tylny aparat tego telefonu (poziomo, 1280×720) do agenta PhoneBox na komputerze. USB to bezpieczna ścieżka; włączaj udostępnianie przez Wi-Fi tylko wtedy, gdy ufasz sieci lokalnej. Aparat działa tylko wtedy, gdy ten przełącznik jest włączony, powiadomienie pozostaje widoczne podczas przesyłania, a zielona dioda aparatu w Androidzie nie może zostać ukryta przez nikogo.</string>
+    <string name="phonecam_lan_switch">Udostępniaj także przez Wi-Fi</string>
+    <string name="phonecam_lan_help">Domyślnie wyłączone. Gdy udostępnianie kamery jest włączone, wszystko w sieci lokalnej może oglądać kamerę (port 38999, bez hasła, bez szyfrowania), jeśli to będzie włączone. Wyłącz to, gdy skończysz.</string>
+    <string name="phonecam_state_waiting">Oczekiwanie na komputer…</string>
+    <string name="phonecam_state_reconnecting">Oczekiwanie na powrót komputera…</string>
+    <string name="phonecam_state_live">Przesyłanie do komputera</string>
+    <string name="phonecam_state_error">Udostępnianie kamery zatrzymane</string>
+    <string name="phonecam_notification_channel">Udostępnianie kamery</string>
+    <string name="phonecam_notification_title">PhoneBox udostępnia kamerę</string>
+    <string name="phonecam_error_gone">Komputer rozłączony — otwórz ten ekran ponownie, aby znów udostępniać</string>
+    <string name="phonecam_error_in_use">Inna aplikacja używa kamery</string>
+    <string name="phonecam_error_max_in_use">Za dużo aplikacji używa kamery</string>
+    <string name="phonecam_error_permission">PhoneBox nie ma uprawnienia do kamery</string>
+    <string name="phonecam_error_nocamera">Ten telefon nie ma tylnego aparatu</string>
+    <string name="phonecam_error_setup">Nie udało się skonfigurować aparatu</string>
 </resources>

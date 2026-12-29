@@ -70,4 +70,20 @@
     <string name="conn_local_weather">สภาพอากาศตามตำแหน่งโทรศัพท์</string>
     <string name="conn_local_weather_hint">ขณะเปิดแผง จะส่งตำแหน่งโดยประมาณไปยัง Open-Meteo หากระบุตำแหน่งไม่ได้จะใช้เมืองที่บันทึกไว้</string>
     <string name="weather_here">ตำแหน่งปัจจุบัน</string>
+    <string name="phonecam_switch">แชร์กล้องกับคอมพิวเตอร์</string>
+    <string name="phonecam_help">สตรีมกล้องหลังของโทรศัพท์นี้ (แนวนอน 1280×720) ไปยังเอเจนต์ PhoneBox บนคอมพิวเตอร์ USB คือวิธีที่ปลอดภัย เปิดการแชร์ผ่าน Wi-Fi เฉพาะเมื่อคุณเชื่อถือเครือข่ายท้องถิ่น กล้องจะทำงานเฉพาะเมื่อสวิตช์นี้เปิดอยู่ การแจ้งเตือนจะแสดงอยู่ตลอดระหว่างสตรีม และไฟเขียวของกล้องบน Android ไม่มีใครปิดซ่อนได้</string>
+    <string name="phonecam_lan_switch">แชร์ผ่าน Wi-Fi ด้วย</string>
+    <string name="phonecam_lan_help">ปิดไว้เป็นค่าเริ่มต้น เมื่อการแชร์กล้องเปิดอยู่ อุปกรณ์ใดก็ตามในเครือข่ายท้องถิ่นสามารถดูกล้องได้ (พอร์ต 38999 ไม่มีรหัสผ่าน ไม่มีการเข้ารหัส) หากเปิดการแชร์นี้ไว้ โปรดปิดเมื่อใช้งานเสร็จ</string>
+    <string name="phonecam_state_waiting">กำลังรอคอมพิวเตอร์…</string>
+    <string name="phonecam_state_reconnecting">กำลังรอคอมพิวเตอร์กลับมา…</string>
+    <string name="phonecam_state_live">กำลังสตรีมไปยังคอมพิวเตอร์</string>
+    <string name="phonecam_state_error">การแชร์กล้องหยุดแล้ว</string>
+    <string name="phonecam_notification_channel">การแชร์กล้อง</string>
+    <string name="phonecam_notification_title">PhoneBox กำลังแชร์กล้อง</string>
+    <string name="phonecam_error_gone">คอมพิวเตอร์ตัดการเชื่อมต่อ — เปิดหน้าจอนี้อีกครั้งเพื่อแชร์ใหม่</string>
+    <string name="phonecam_error_in_use">แอปอื่นกำลังใช้กล้อง</string>
+    <string name="phonecam_error_max_in_use">มีแอปใช้กล้องมากเกินไป</string>
+    <string name="phonecam_error_permission">PhoneBox ไม่มีสิทธิ์ใช้กล้อง</string>
+    <string name="phonecam_error_nocamera">โทรศัพท์นี้ไม่มีกล้องหลัง</string>
+    <string name="phonecam_error_setup">ไม่สามารถตั้งค่ากล้องได้</string>
 </resources>

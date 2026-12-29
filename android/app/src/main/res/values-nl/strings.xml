@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Weer op de locatie van de telefoon</string>
     <string name="conn_local_weather_hint">Terwijl het paneel open is, gaat de geschatte locatie naar Open-Meteo. Zonder locatie wordt de opgeslagen stad gebruikt.</string>
     <string name="weather_here">Huidige locatie</string>
+    <string name="phonecam_switch">Deel de camera met de computer</string>
+    <string name="phonecam_help">Streamt de achtercamera van deze telefoon (liggend, 1280×720) naar de PhoneBox-agent op de computer. USB is de veilige weg; schakel wifi-delen alleen in als je het lokale netwerk vertrouwt. De camera werkt alleen zolang deze schakelaar aanstaat, de melding blijft zichtbaar tijdens het streamen, en Androids groene camera-light kan door niemand worden verborgen.</string>
+    <string name="phonecam_lan_switch">Ook delen via wifi</string>
+    <string name="phonecam_lan_help">Standaard uit. Zolang cameradelen aanstaat, kan dit vinkje het lokale netwerk toelaten de camera te bekijken (poort 38999, zonder wachtwoord, zonder versleuteling) als het aanstaat. Zet het uit wanneer je klaar bent.</string>
+    <string name="phonecam_state_waiting">Wachten op de computer…</string>
+    <string name="phonecam_state_reconnecting">Wachten tot de computer terug is…</string>
+    <string name="phonecam_state_live">Streamen naar de computer</string>
+    <string name="phonecam_state_error">Cameradelen gestopt</string>
+    <string name="phonecam_notification_channel">Cameradelen</string>
+    <string name="phonecam_notification_title">PhoneBox deelt de camera</string>
+    <string name="phonecam_error_gone">De computer is losgekoppeld — open dit scherm opnieuw om opnieuw te delen</string>
+    <string name="phonecam_error_in_use">Een andere app gebruikt de camera</string>
+    <string name="phonecam_error_max_in_use">Te veel apps gebruiken de camera</string>
+    <string name="phonecam_error_permission">PhoneBox heeft geen cameratoestemming</string>
+    <string name="phonecam_error_nocamera">Deze telefoon heeft geen achtercamera</string>
+    <string name="phonecam_error_setup">De camera kon niet worden ingesteld</string>
 </resources>

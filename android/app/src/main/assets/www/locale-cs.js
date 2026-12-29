@@ -2,6 +2,17 @@
 window.PhoneBoxLocaleData = Object.assign(window.PhoneBoxLocaleData || {}, {
   "cs": {
     "strings": {
+      "s.phoneCam.title": "Fotoaparát telefonu",
+      "s.phoneCam.enable": "Používat fotoaparát telefonu jako webcam počítače",
+      "s.phoneCam.hint": "Aplikace PhoneBox vysílá fotoaparát telefonu a agent jej dekóduje pomocí ffmpeg do video zařízení, takže aplikace vidí telefon jako webcam. Sdílení fotoaparátu musí být v aplikaci PhoneBox zapnuto. LAN posílá video po místní síti bez šifrování a funguje pouze po dobu, kdy je v aplikaci pro toto sezení zapnuto sdílení LAN. Další možnosti: Rozšířené › JSON (phoneCam).",
+      "s.phoneCam.device": "Video zařízení",
+      "s.phoneCam.source": "Zdroj",
+      "s.phoneCam.source.usb": "USB (adb)",
+      "s.phoneCam.source.lan": "LAN (Wi-Fi, bez šifrování)",
+      "s.phoneCam.port": "Port LAN",
+      "s.phoneCam.host": "Hostitel LAN",
+      "s.phoneCam.stop": "Zastavit fotoaparát teď",
+
       "s.approvals.dshHint": "DSH nemá soubor háčku: nainstalujte v DSH plugin phone-bridge a zapněte tohle. Schválení počítače a telefon se ptají současně a vyhrává první odpověď; bez telefonu nebo bez odpovědi se DSH zeptá ve svém vlastním okně schválení. Požadavek DSH neobsahuje příkaz ani soubor, takže telefon zobrazuje jen nástroj a důvod od DSH: Povolit tam schválí, aniž by ukázalo, co se spustí.",
       "s.approvals.dshTimeout": "Sekundy na odpověď, než schválení DSH převezme (počítač a telefon se ptají současně; vyhrává první odpověď)",
       "s.approvals.dshTimeoutHint": "Plugin má svůj vlastní limit (timeoutMs, standardně 80 sekund): větší hodnota zde neudrží telefon schopný odpovídat déle.",

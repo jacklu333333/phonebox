@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Vremea în funcție de locația telefonului</string>
     <string name="conn_local_weather_hint">Cât timp panoul este deschis, locația aproximativă este trimisă la Open-Meteo. Dacă lipsește, se folosește orașul salvat.</string>
     <string name="weather_here">Locația actuală</string>
+    <string name="phonecam_switch">Partajează camera cu computerul</string>
+    <string name="phonecam_help">Transmite camera din spate a acestui telefon (peisaj, 1280×720) către agentul PhoneBox de pe computer. USB este calea sigură; activează partajarea prin Wi-Fi doar dacă ai încredere în rețeaua locală. Camera funcționează doar cât timp acest comutator este pornit, notificarea rămâne vizibilă în timpul transmisiei, iar lumina verde a camerei de la Android nu poate fi ascunsă de nimeni.</string>
+    <string name="phonecam_lan_switch">Partajează și prin Wi-Fi</string>
+    <string name="phonecam_lan_help">Dezactivat în mod prestabilit. Atunci când partajarea camerei este activă, orice dispozitiv din rețeaua locală poate vedea camera (portul 38999, fără parolă, fără criptare) dacă acesta este activat. Oprește-l când ai terminat.</string>
+    <string name="phonecam_state_waiting">Se așteaptă computerul…</string>
+    <string name="phonecam_state_reconnecting">Se așteaptă întoarcerea computerului…</string>
+    <string name="phonecam_state_live">Se transmite către computer</string>
+    <string name="phonecam_state_error">Partajarea camerei a fost oprită</string>
+    <string name="phonecam_notification_channel">Partajare cameră</string>
+    <string name="phonecam_notification_title">PhoneBox partajează camera</string>
+    <string name="phonecam_error_gone">Computerul s-a deconectat — deschide din nou acest ecran pentru a partaja din nou</string>
+    <string name="phonecam_error_in_use">O altă aplicație folosește camera</string>
+    <string name="phonecam_error_max_in_use">Prea multe aplicații folosesc camera</string>
+    <string name="phonecam_error_permission">PhoneBox nu are permisiunea de a folosi camera</string>
+    <string name="phonecam_error_nocamera">Acest telefon nu are cameră din spate</string>
+    <string name="phonecam_error_setup">Camera nu a putut fi configurată</string>
 </resources>

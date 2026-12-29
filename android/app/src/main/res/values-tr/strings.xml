@@ -70,4 +70,20 @@
     <string name="conn_local_weather">Telefonun konumuna göre hava durumu</string>
     <string name="conn_local_weather_hint">Panel açıkken yaklaşık konum Open-Meteo hizmetine gönderilir. Konum alınamazsa kayıtlı şehir kullanılır.</string>
     <string name="weather_here">Geçerli konum</string>
+    <string name="phonecam_switch">Kamerayı bilgisayarla paylaş</string>
+    <string name="phonecam_help">Bu telefonun arka kamerasını (yatay, 1280×720) bilgisayardaki PhoneBox agent\'ine akışa açar. USB güvenli yoldur; Wi-Fi paylaşımını yalnızca yerel ağa güveniyorsan aç. Kamera yalnızca bu anahtar açıkken çalışır, akış sürerken bildirim görünür kalır ve Android\'in yeşil kamera ışığını hiç kimse gizleyemez.</string>
+    <string name="phonecam_lan_switch">Ayrıca Wi-Fi üzerinden paylaş</string>
+    <string name="phonecam_lan_help">Varsayılan olarak kapalı. Kamera paylaşımı açıkken bu anahtar açık olursa yerel ağdaki herkes kamerayı izleyebilir (38999 numaralı bağlantı noktası, parola yok, şifreleme yok). Bittiğinde kapat.</string>
+    <string name="phonecam_state_waiting">Bilgisayar bekleniyor…</string>
+    <string name="phonecam_state_reconnecting">Bilgisayarın geri dönmesi bekleniyor…</string>
+    <string name="phonecam_state_live">Bilgisayara akıtılıyor</string>
+    <string name="phonecam_state_error">Kamera paylaşımı durdu</string>
+    <string name="phonecam_notification_channel">Kamera paylaşımı</string>
+    <string name="phonecam_notification_title">PhoneBox kamerayı paylaşıyor</string>
+    <string name="phonecam_error_gone">Bilgisayarın bağlantısı kesildi — yeniden paylaşmak için bu ekranı tekrar aç</string>
+    <string name="phonecam_error_in_use">Başka bir uygulama kamerayı kullanıyor</string>
+    <string name="phonecam_error_max_in_use">Çok fazla uygulama kamerayı kullanıyor</string>
+    <string name="phonecam_error_permission">PhoneBox\'ın kamera izni yok</string>
+    <string name="phonecam_error_nocamera">Bu telefonun arka kamerası yok</string>
+    <string name="phonecam_error_setup">Kamera kurulamadı</string>
 </resources>
