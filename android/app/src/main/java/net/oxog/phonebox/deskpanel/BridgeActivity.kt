@@ -228,7 +228,9 @@ class BridgeActivity : Activity() {
                             ask.add(Manifest.permission.POST_NOTIFICATIONS)
                         if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED)
                             ask.add(Manifest.permission.CAMERA)
-                        if (ask.isNotEmpty()) {
+                        // the runtime permission model starts at 23; on 21/22 the camera permission is granted at
+                        // install and a missing one surfaces as the service's visible error, so there is nothing to ask
+                        if (ask.isNotEmpty() && Build.VERSION.SDK_INT >= 23) {
                             // the service reports a missing permission as a visible error instead of hanging; asking
                             // first keeps that from flashing while the answer is still on screen (the result re-syncs)
                             requestPermissions(ask.toTypedArray(), 3)
