@@ -9,14 +9,15 @@ people who proposed or prototyped something are credited in the [changelog](../C
 - **Change one widget option without a rebuild** ([#1931](https://github.com/ersinkoc/phonebox/issues/1931)), with the panel refactor: a loopback-only `PUT /api/widget/{pageId}/{widgetId}/option` with `{ key, value, version }`, an allowlist of option keys per widget type in `widgets.json`, the value checked against the option's type and limits, 409 on a stale version and 4xx (nothing written) on an unknown page, widget or key; on the panel the layout key leaves out option values of widgets that can repaint themselves, which get an options-changed call instead of a full rebuild.
 - **Fewer files that every feature touches** (code review of 2026-12-30). In 30 days `settings.html` changed in 405 of
   1501 commits, `main.js` in 259, `Config.cs` in 222 and `Program.cs` in 203. In this order, each step its own pull request:
-  - *A phone path is marked where it is defined*: `.ForPhone("why")` on the endpoint, and a test that fails for an `/api`
-    route the phone can reach without the mark. Today `Lan.AllowedOverLan` lists prefixes apart from the routes, so a new
-    route under an allowed prefix is open to the phone by itself; the loopback-only option route of
-    [#1931](https://github.com/ersinkoc/phonebox/issues/1931), under `/api/widget`, needs this first.
+  - *A phone path is marked where it is defined*: `app.ForPhone("why")` on the route, and a check in CI against
+    `Lan.AllowedOverLan` (`PhoneRoutes.cs`), are in, and the agent refuses an unmarked route on the phone's ports: the
+    loopback-only option route of [#1931](https://github.com/ersinkoc/phonebox/issues/1931), under `/api/widget`, stays
+    local without a mark. Next, the mark also says whether a paired browser may use the route: today a browser gets every
+    phone route that `BrowserPanel` does not take out.
   - *One folder per integration in the agent*, as [#2261](https://github.com/ersinkoc/phonebox/issues/2261) does for the
     panel's widgets: its settings class, write-only secrets, routes, registration and defaults together. Pilot: Todoist,
-    Jira and Linear (`IssueMonitor`). The three default files become one base and what differs per system, and the
-    connection to an address on the local network, copied in five readers, becomes one handler.
+    Jira and Linear (`IssueMonitor`). The three default files become one base and what differs per system. (The connection
+    to an address on the local network, once copied in six readers, is one now: `LocalNetwork.cs`.)
   - *`settings.html` and `main.js` in modules*: one per Settings area; the player, the approval card, navigation and the
     night screen out of `main.js`. Commits that only move code, one file at a time, when few pull requests are open.
   - *Translations built into one file per language*: 216 scripts (10.9 MB) are read at a first start, and by Settings every
