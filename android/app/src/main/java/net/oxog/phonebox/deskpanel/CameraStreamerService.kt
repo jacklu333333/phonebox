@@ -348,15 +348,31 @@ class CameraStreamerService : Service() {
         val exact = sizes.firstOrNull { it == wanted }
         if (exact != null) return exact
         val bigEnough = sizes.filter { it.width >= wanted.width && it.height >= wanted.height }
-        return bigEnough.minByOrNull { it.width * it.height } ?: sizes.maxByOrNull { it.width * it.height }!!
+        return bigEnough.minByOrNull { it.width * it.height } ?: sizes.minByOrNull { it.width * it.height }!!
     }
 
     /** A JPEG capture session over an ImageReader: a repeating preview request makes the camera encode a JPEG per
      *  frame (the camera's own JPEG output — hardware, low CPU, as the plan asks). */
+    /** The sizes the JPEG session tries, in order: the pick from the HAL's own list first, then the common
+     *  ones. A HAL that refuses one of them (the S10 threw IllegalArgumentException on the session) used to
+     *  stop the whole stream; now the next size gets its turn, and logcat carries the exact failure. */
+    private fun jpegSizeCandidates(characteristics: CameraCharacteristics): List<Size> {
+        val preferred = pickJpegSize(characteristics)
+        val list = ArrayList<Size>()
+        list.add(preferred)
+        for (s in listOf(Size(1280, 720), Size(1920, 1080), Size(640, 480))) if (s != preferred) list.add(s)
+        return list
+    }
+
     private fun openJpegSession(camera: CameraDevice, mine: Int, characteristics: CameraCharacteristics) {
-        try {
-            val size = pickJpegSize(characteristics)
-            val imageReader = ImageReader.newInstance(size.width, size.height, ImageFormat.JPEG, 2)
+        val candidates = jpegSizeCandidates(characteristics)
+        for ((index, size) in candidates.withIndex()) {
+            val imageReader = try {
+                ImageReader.newInstance(size.width, size.height, ImageFormat.JPEG, 2)
+            } catch (e: Exception) {
+                android.util.Log.w("PhoneCam", "ImageReader ${size.width}x${size.height}: ${e.javaClass.simpleName}: ${e.message}")
+                continue
+            }
             imageReader.setOnImageAvailableListener({ r ->
                 if (mine != generation || !streaming) return@setOnImageAvailableListener
                 try {
@@ -374,30 +390,38 @@ class CameraStreamerService : Service() {
                     }
                 } catch (_: Exception) {} // the reader closed under us while stopping: nothing to do
             }, cameraHandler)
-            reader = imageReader
-            this.camera = camera
-            camera.createCaptureSession(listOf(imageReader.surface), object : CameraCaptureSession.StateCallback() {
-                override fun onConfigured(s: CameraCaptureSession) {
-                    if (mine != generation || !streaming) { closeQuietly(s); return }
-                    session = s
-                    try {
-                        s.setRepeatingRequest(camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).build(), null, null)
-                        // only "waiting" when nobody is connected: a computer that connected while the camera was
-                        // still opening has already put the state at LIVE, and that is the truth
-                        main.post { if (mine == generation && streaming && !shuttingDown && synchronized(clients) { clients.isEmpty() }) BridgePrefs.cameraState = CameraState.WAITING }
-                    } catch (e: Exception) {
-                        fail(CameraState.ERROR, e.javaClass.simpleName)
+            try {
+                reader = imageReader
+                this.camera = camera
+                camera.createCaptureSession(listOf(imageReader.surface), object : CameraCaptureSession.StateCallback() {
+                    override fun onConfigured(s: CameraCaptureSession) {
+                        if (mine != generation || !streaming) { closeQuietly(s); return }
+                        session = s
+                        try {
+                            s.setRepeatingRequest(camera.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).build(), null, null)
+                            // only "waiting" when nobody is connected: a computer that connected while the camera was
+                            // still opening has already put the state at LIVE, and that is the truth
+                            main.post { if (mine == generation && streaming && !shuttingDown && synchronized(clients) { clients.isEmpty() }) BridgePrefs.cameraState = CameraState.WAITING }
+                        } catch (e: Exception) {
+                            android.util.Log.w("PhoneCam", "repeating request: ${e.javaClass.simpleName}: ${e.message}")
+                            fail(CameraState.ERROR, e.javaClass.simpleName)
+                        }
                     }
-                }
 
-                override fun onConfigureFailed(s: CameraCaptureSession) {
-                    fail(CameraState.ERROR, getString(R.string.phonecam_error_setup))
-                }
+                    override fun onConfigureFailed(s: CameraCaptureSession) {
+                        android.util.Log.w("PhoneCam", "configure failed for ${size.width}x${size.height}")
+                        fail(CameraState.ERROR, getString(R.string.phonecam_error_setup))
+                    }
 
-                override fun onClosed(s: CameraCaptureSession) {}
-            }, cameraHandler)
-        } catch (e: Exception) {
-            fail(CameraState.ERROR, e.javaClass.simpleName)
+                    override fun onClosed(s: CameraCaptureSession) {}
+                }, cameraHandler)
+                return // the HAL accepted this size: stop trying
+            } catch (e: Exception) {
+                android.util.Log.w("PhoneCam", "createCaptureSession ${size.width}x${size.height}: ${e.javaClass.simpleName}: ${e.message}")
+                closeQuietly(reader)
+                reader = null
+                if (index == candidates.size - 1) fail(CameraState.ERROR, e.javaClass.simpleName)
+            }
         }
     }
 
