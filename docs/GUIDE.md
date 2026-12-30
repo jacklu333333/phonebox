@@ -2134,6 +2134,16 @@ for senders that cannot set headers). That key opens only the webhook endpoints,
 To show whether a GitHub Copilot CLI session is working or waiting for you (also from WSL2), see the
 [Copilot CLI guide](COPILOT-CLI.md).
 
+## Remote servers
+
+The **Remote servers** widget shows the CPU, RAM, GPU and network of machines that are not this computer, one column
+per server with the four metrics stacked in it: a small script on each server pushes its numbers into the push store
+above (`/api/push/server-<name>`), and the widget draws what arrived. Nothing is read from the servers and nothing is
+installed on them, and the agent makes no outbound connection. Add the **Servers** page (a template in Settings ›
+Pages), run [docs/phonebox-server-push.py](phonebox-server-push.py) on each server from a cron job or a systemd
+timer, and a server that stops pushing is dimmed with the age of its numbers instead of showing a frozen one — a
+metric a server cannot report keeps its row and says No data. Full setup in [REMOTE-SERVERS.md](REMOTE-SERVERS.md).
+
 ## Conditions in a macro
 
 A macro (**Settings › Shortcuts**, a key that runs a macro) can run some of its steps only when something is true:

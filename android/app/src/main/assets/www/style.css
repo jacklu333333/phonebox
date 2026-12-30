@@ -1630,6 +1630,37 @@ html.beat-3 .sess.busy .st, html.beat-4 .sess.shell .st, html.beat-2 .sess.waiti
 .cmd-f { font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @container (max-height: 70px) { .w-command .cmd-f { display: none; } }
 
+/* ---------- remote servers: pushed numbers, one column per machine, four metrics stacked in it ---------- */
+.w-remote-servers { padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; }
+.w-remote-servers .w-title { color: var(--c, var(--muted)); }
+.srv-root { flex: 1; min-height: 0; display: flex; gap: clamp(4px, 2cqw, 10px); overflow-x: auto; touch-action: pan-x pan-y; }
+.srv-col { flex: 1 1 0; min-width: 56px; min-height: 0; display: flex; flex-direction: column; gap: 2px; }
+/* a server that stopped pushing keeps its last numbers but steps back: dim, and the age says how old they are */
+.srv-col.stale { opacity: .5; filter: saturate(.6); }
+.srv-name { font-size: clamp(10px, 13cqh, 13px); font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srv-age { font-size: clamp(8.5px, 11cqh, 10.5px); color: var(--dim); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srv-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px; }
+/* one metric row: its name and value on a line, the bar under them. --c is the metric's colour, and the warn/crit
+   classes overrule it exactly as the gauge does */
+.srv-row { --c: var(--muted); flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1px; }
+.srv-row.cpu { --c: var(--cpu); }
+.srv-row.ram { --c: var(--ram); }
+.srv-row.gpu { --c: var(--gpu); }
+.srv-row.net { --c: var(--net); }
+.srv-row.hi { --c: var(--warn); }
+.srv-row.crit { --c: var(--err); }
+/* a metric the server cannot report keeps its row, dimmed, saying No data */
+.srv-row.nodata { opacity: .55; }
+.srv-rhead { display: flex; justify-content: space-between; align-items: baseline; gap: 3px; min-width: 0; }
+.srv-lbl { font-size: clamp(7px, 8.5cqh, 9.5px); letter-spacing: .05em; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.srv-val { font-size: clamp(8px, 10cqh, 11.5px); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srv-track { position: relative; flex: 1; min-height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.srv-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0%; border-radius: 3px; background: var(--c); transition: width .6s ease; }
+[dir="rtl"] .srv-fill { left: auto; right: 0; }
+.srv-nodata { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(9px, 12cqh, 12px); color: var(--dim); padding: 2px; }
+.srv-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 12px; }
+.srv-empty code { font: 10.5px "Roboto Mono", monospace; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
 /* ---------- pushed value, notifications ---------- */
 .w-push { padding: 9px 12px; display: flex; flex-direction: column; gap: 3px; }
 .w-push .w-title { color: var(--c, var(--muted)); }

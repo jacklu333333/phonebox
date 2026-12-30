@@ -24,6 +24,7 @@ import { closeFolder, folderGlyph, isFolder, openFolder } from './folder.js';
 import './widgets/stack.js';
 import './widgets/time.js';
 import './widgets/pc.js';
+import './widgets/servers.js';
 import './widgets/sky.js';
 import './widgets/web.js';
 import './widgets/photos.js';
