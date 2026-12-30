@@ -5093,14 +5093,16 @@ export function openOverview() {
   renderAodBtn();
   renderGraphicsBtn();
   renderAppVersion();
-  // Only the full Mac bridge has clipboard and notification switches.
+  // The full bridge screen carries the camera switch too, so it is the entry point on every
+  // computer, not only on the Macs the clipboard controls were once gated to.
   const ob = $('ovBridge');
-  ob.hidden = PREVIEW || !bridge?.openBridge || cfg.bridge?.supported !== true;
+  ob.hidden = PREVIEW || !bridge?.openBridge;
   ob.replaceChildren(icon('smartphone', 'm'), t('s.bridge.title'));
   // On Windows/Linux this opens the same native screen without the Mac-only clipboard and notification controls.
   const opm = $('ovPhoneMedia');
   if (opm) {
-    opm.hidden = PREVIEW || !bridge?.openPhoneMedia || cfg.bridge?.supported === true;
+    // the full bridge screen opens on every computer now and subsumes the media-only one
+    opm.hidden = !ob.hidden ? true : (PREVIEW || !bridge?.openPhoneMedia || cfg.bridge?.supported === true);
     const battery = cfg.bridge?.battery === true;
     opm.replaceChildren(icon(battery ? 'smartphone' : 'music-2', 'm'), t(battery ? 's.bridge.title' : 'panel.phoneMusic'));
   }

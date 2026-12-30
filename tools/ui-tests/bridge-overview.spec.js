@@ -1,6 +1,6 @@
 // The page overview (long-press the page dots) is where the phone's own Phone bridge screen is reached from the panel.
-// macOS uses the full bridge screen. Other agents use the phone-only screen, labelled Phone bridge
-// when battery sharing is supported and Phone music for older agents.
+// Every agent now offers the full bridge screen — the camera switch lives there and is not Mac-only — so the
+// media-only Phone music button appears only for agents whose JS interface lacks the full-bridge call.
 const { test, expect } = require('@playwright/test');
 
 /** The panel with a one-note page; [bridge] is what the agent's public config says about its bridge (undefined: no such key). */
@@ -43,24 +43,25 @@ test('the overview offers Phone bridge inside the app when the agent has a bridg
   await expect(page.locator('#overview')).toBeHidden();
 });
 
-test('battery sharing uses Phone bridge without exposing Mac-only controls', async ({ page }) => {
+test('battery sharing keeps the full bridge screen, camera switch included', async ({ page }) => {
   await openPanel(page, { bridge: { supported: false, battery: true } });
-  await expect(page.locator('#ovBridge')).toBeHidden();
-  const button = page.locator('#ovPhoneMedia');
+  const button = page.locator('#ovBridge');
+  await expect(button).toBeVisible();
   await expect(button).toContainText('Phone bridge');
   await button.click();
-  expect(await page.evaluate(() => window.__openedPhoneMedia.length)).toBe(1);
-  expect(await page.evaluate(() => window.__opened.length)).toBe(0);
+  expect(await page.evaluate(() => window.__opened.length)).toBe(1);
+  expect(await page.evaluate(() => window.__openedPhoneMedia.length)).toBe(0);
+  await expect(page.locator('#ovPhoneMedia')).toBeHidden();
 });
 
-test('an older Windows or Linux agent has no Phone bridge button', async ({ page }) => {
+test('a Windows or Linux agent offers the full Phone bridge too', async ({ page }) => {
   await openPanel(page, { bridge: { clipboard: false, supported: false } });
-  await expect(page.locator('#ovBridge')).toBeHidden();
+  await expect(page.locator('#ovBridge')).toBeVisible();
 });
 
-test('an agent from before the bridge says nothing about it, so there is no Phone bridge button', async ({ page }) => {
+test('an agent from before the bridge still gets the Phone bridge button in the app', async ({ page }) => {
   await openPanel(page);
-  await expect(page.locator('#ovBridge')).toBeHidden();
+  await expect(page.locator('#ovBridge')).toBeVisible();
 });
 
 test('without the app there is no Phone bridge button, whatever the agent says', async ({ page }) => {
@@ -69,15 +70,10 @@ test('without the app there is no Phone bridge button, whatever the agent says',
   await expect(page.locator('#ovPhoneMedia')).toBeHidden();
 });
 
-test('on Windows, Linux or without a bridge flag, Phone music is offered instead of Phone bridge', async ({ page }) => {
+test('the media-only Phone music button stays hidden while the full bridge is offered', async ({ page }) => {
   await openPanel(page, { bridge: { clipboard: false, supported: false } });
-  await expect(page.locator('#ovBridge')).toBeHidden();
-  const button = page.locator('#ovPhoneMedia');
-  await expect(button).toBeVisible();
-  await expect(button).toContainText('Phone music');
-  await button.click();
-  expect(await page.evaluate(() => window.__openedPhoneMedia.length)).toBe(1);
-  await expect(page.locator('#overview')).toBeHidden();
+  await expect(page.locator('#ovBridge')).toBeVisible();
+  await expect(page.locator('#ovPhoneMedia')).toBeHidden();
 });
 
 test('on macOS with a bridge, Phone music is not duplicated alongside Phone bridge', async ({ page }) => {
