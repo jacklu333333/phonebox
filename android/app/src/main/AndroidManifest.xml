@@ -17,6 +17,9 @@
          on (Phone bridge screen); asked the first time the switch is turned on. Android's own green camera light
          shows for as long as the camera runs and nobody can suppress it. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- the camera is optional hardware: a phone without one keeps everything else of the app (the CAMERA
+         permission implies it, so lint wants the optional tag beside it, as for location above) -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <!-- Android 14+ starts a connectedDevice service only for an app that holds one of a list of permissions. This one is granted
          at install, never asked, and nothing in the app uses it. -->
