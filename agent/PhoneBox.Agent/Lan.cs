@@ -106,14 +106,76 @@ public static class Lan
             || (b[0] == 100 && b[1] is >= 64 and <= 127);
     }
 
+    /// <summary>
+    /// Parses a CIDR range (e.g. "192.168.1.0/24") or exact address (e.g. "192.168.1.100"). Returns null if malformed.
+    /// </summary>
+    private static (byte[] Network, int PrefixLength)? ParseCidrOrAddress(string entry)
+    {
+        var slash = entry.IndexOf('/');
+        if (slash < 0)
+        {
+            // exact address
+            if (!IPAddress.TryParse(entry, out var addr) || addr.AddressFamily != AddressFamily.InterNetwork) return null;
+            return (addr.GetAddressBytes(), 32);
+        }
+        // CIDR notation
+        var addrPart = entry[..slash];
+        var prefixPart = entry[(slash + 1)..];
+        if (!IPAddress.TryParse(addrPart, out var address) || address.AddressFamily != AddressFamily.InterNetwork) return null;
+        if (!int.TryParse(prefixPart, out var prefix) || prefix < 0 || prefix > 32) return null;
+        return (address.GetAddressBytes(), prefix);
+    }
+
+    /// <summary>
+    /// Checks if an address is covered by a CIDR range.
+    /// </summary>
+    private static bool IsInCidr(IPAddress address, byte[] network, int prefixLength)
+    {
+        if (address.AddressFamily != AddressFamily.InterNetwork) return false;
+        var addrBytes = address.GetAddressBytes();
+        // compare the first prefixLength bits
+        var fullBytes = prefixLength / 8;
+        var remainingBits = prefixLength % 8;
+        for (int i = 0; i < fullBytes; i++)
+        {
+            if (addrBytes[i] != network[i]) return false;
+        }
+        if (remainingBits > 0)
+        {
+            var mask = (byte)(0xFF << (8 - remainingBits));
+            if ((addrBytes[fullBytes] & mask) != (network[fullBytes] & mask)) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Checks if an address is trusted: in the built-in classes (private LAN, Tailscale) OR in the configured trusted list.
+    /// Malformed entries in the trusted list are ignored (never trusted), but the built-in classes still apply.
+    /// </summary>
+    internal static bool IsTrustedAddress(IPAddress address, List<string>? trustedAddresses)
+    {
+        if (AcceptedExtraAddress(address)) return true;
+        if (trustedAddresses is null or { Count: 0 }) return false;
+        foreach (var entry in trustedAddresses)
+        {
+            if (string.IsNullOrWhiteSpace(entry)) continue;
+            var parsed = ParseCidrOrAddress(entry.Trim());
+            if (parsed is null) continue; // malformed: ignore, never trust
+            var (network, prefix) = parsed.Value;
+            if (IsInCidr(address, network, prefix)) return true;
+        }
+        return false;
+    }
+
     /// <summary>The phone reads at most this many addresses from the pairing details.</summary>
     internal const int MaxHosts = 8;
 
     /// <summary>Configured extras kept, so at least two detected addresses still fit within <see cref="MaxHosts"/>.</summary>
     internal const int MaxExtraHosts = 6;
 
-    /// <summary>The configured extra addresses: private LAN and Tailscale IPv4 only, without duplicates, at most <see cref="MaxExtraHosts"/>.</summary>
-    internal static List<string> NormalizeExtraHosts(IEnumerable<string>? hosts)
+    /// <summary>The configured extra addresses: private LAN and Tailscale IPv4 only, without duplicates, at most <see cref="MaxExtraHosts"/>.
+    /// Also accepts addresses covered by the trusted list (if provided).</summary>
+    internal static List<string> NormalizeExtraHosts(IEnumerable<string>? hosts, List<string>? trustedAddresses = null)
     {
         var result = new List<string>();
         foreach (var host in hosts ?? [])
@@ -121,7 +183,7 @@ public static class Lan
             if (host is null) continue;
             var typed = host.Trim();
             // TryParse also takes "192.168.1" (192.168.0.1) and "010" (octal 8), keep only what reads back the same
-            if (!IPAddress.TryParse(typed, out var address) || address.ToString() != typed || !AcceptedExtraAddress(address)) continue;
+            if (!IPAddress.TryParse(typed, out var address) || address.ToString() != typed || !IsTrustedAddress(address, trustedAddresses)) continue;
             var normalized = address.ToString();
             if (!result.Contains(normalized)) result.Add(normalized);
             if (result.Count == MaxExtraHosts) break;
@@ -134,19 +196,21 @@ public static class Lan
     /// detected private LAN addresses, then Tailscale, at most <see cref="MaxHosts"/> in all. The extras never fill the
     /// whole list, so a detected address is always offered when there is one, and a detected Tailscale address keeps the
     /// last place when the LAN addresses would push it out: a phone away from home may reach only that one.
+    /// Also accepts addresses covered by the trusted list (if provided).
     /// </summary>
     internal static IReadOnlyList<string> MergeAddresses(IReadOnlyList<string> lan,
-        IReadOnlyList<string> tailscale, IEnumerable<string>? extraHosts)
+        IReadOnlyList<string> tailscale, IEnumerable<string>? extraHosts, List<string>? trustedAddresses = null)
     {
-        var extras = NormalizeExtraHosts(extraHosts);
+        var extras = NormalizeExtraHosts(extraHosts, trustedAddresses);
         var detected = lan.Concat(tailscale).Where(a => !extras.Contains(a)).Distinct().Take(MaxHosts - extras.Count).ToList();
         var vpn = tailscale.FirstOrDefault(a => !extras.Contains(a));
         if (vpn is not null && detected.Count > 1 && !detected.Contains(vpn)) detected[^1] = vpn;
         return extras.Concat(detected).ToList();
     }
 
-    /// <summary>Addresses the phone can try: configured extras, then private LAN IPv4 addresses, then Tailscale (100.64.0.0/10).</summary>
-    public static IReadOnlyList<string> Addresses(IEnumerable<string>? extraHosts = null)
+    /// <summary>Addresses the phone can try: configured extras, then private LAN IPv4 addresses, then Tailscale (100.64.0.0/10).
+    /// Also accepts addresses covered by the trusted list (if provided).</summary>
+    public static IReadOnlyList<string> Addresses(IEnumerable<string>? extraHosts = null, List<string>? trustedAddresses = null)
     {
         var lan = new List<string>();
         var tailscale = new List<string>();
@@ -166,7 +230,7 @@ public static class Lan
                 else if (b[0] == 10 || (b[0] == 172 && b[1] is >= 16 and <= 31) || (b[0] == 192 && b[1] == 168)) lan.Add(ua.Address.ToString());
             }
         }
-        return MergeAddresses(lan, tailscale, extraHosts);
+        return MergeAddresses(lan, tailscale, extraHosts, trustedAddresses);
     }
 
     /// <summary>

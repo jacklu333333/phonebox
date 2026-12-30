@@ -498,7 +498,7 @@ IReadOnlySet<string> BrowserOwnHosts()
     var cached = Volatile.Read(ref browserHosts);
     var now = Environment.TickCount64;
     if (cached is not null && cached.Item3 == lan && now - cached.Item1 < 30_000) return cached.Item2;
-    var hosts = BrowserPanel.OwnHosts(lan, Lan.Addresses(lan.ExtraHosts));
+    var hosts = BrowserPanel.OwnHosts(lan, Lan.Addresses(lan.ExtraHosts, lan.TrustedAddresses));
     Volatile.Write(ref browserHosts, Tuple.Create(now, (IReadOnlySet<string>)hosts, lan));
     return hosts;
 }
@@ -551,7 +551,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
     if (!lan.Enabled || lanCert is null)
         return Results.Json(new { enabled = false, configured = lan.Enabled });
     var (code, expiresAt, attempt) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-    var hosts = Lan.Addresses(lan.ExtraHosts);
+    var hosts = Lan.Addresses(lan.ExtraHosts, lan.TrustedAddresses);
     var fingerprint = Lan.Fingerprint(lanCert);
     var link = PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
     var apk = $"https://github.com/ersinkoc/phonebox/releases/download/v{AppPaths.Version}/PhoneBox-{AppPaths.Version}.apk";
@@ -585,7 +585,7 @@ app.MapPost("/api/browsers/start", (ConfigStore cfg, bool? viewOnly) =>
     if (!lan.Enabled || lanCert is null || !lan.BrowserPanel)
         return Results.Json(new { enabled = false, wifi = lan.Enabled && lanCert is not null, panel = lan.BrowserPanel });
     var (code, expiresAt, attempt) = browserCodes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), viewOnly == true);
-    var urls = BrowserPanel.Urls(BrowserPanel.NormalizeHosts(lan.BrowserHosts).Concat(Lan.Addresses(lan.ExtraHosts)).Distinct(), lanCfg.Port);
+    var urls = BrowserPanel.Urls(BrowserPanel.NormalizeHosts(lan.BrowserHosts).Concat(Lan.Addresses(lan.ExtraHosts, lan.TrustedAddresses)).Distinct(), lanCfg.Port);
     return Results.Json(new
     {
         enabled = true,
@@ -633,7 +633,7 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
         ? cfg.Get().Lan.Enabled && cfg.Get().Lan.Port != lanCfg.Port
         : cfg.Get().Lan.Enabled != (lanCert is not null) || (lanCert is not null && cfg.Get().Lan.Port != lanCfg.Port),
     portProblem = lanPortProblem,
-    hosts = Lan.Addresses(cfg.Get().Lan.ExtraHosts),
+    hosts = Lan.Addresses(cfg.Get().Lan.ExtraHosts, cfg.Get().Lan.TrustedAddresses),
     fingerprint = lanCert is null ? null : Lan.Fingerprint(lanCert),
     // a new saved local port applies at the next start too (the page then waits for it there); a development agent
     // keeps its --port
@@ -1976,7 +1976,7 @@ app.MapGet("/api/claude/remote", (ConfigStore cfg) =>
     var pin = ClaudeHook.PublicKeyPin(lanCert);
     // the configured extra addresses too (a NAT address the other machine reaches), as /api/lan offers them; they are
     // private IPv4 only (Lan.NormalizeExtraHosts), so nothing else reaches the shell command in the hooks
-    var hosts = Lan.Addresses(c.Lan.ExtraHosts).Distinct().ToList();
+    var hosts = Lan.Addresses(c.Lan.ExtraHosts, c.Lan.TrustedAddresses).Distinct().ToList();
     return Results.Json(new
     {
         enabled = c.Claude.RemoteHooks,
@@ -3146,7 +3146,7 @@ public partial class Program
             port = lanPort,
             token = lan.Token,
             fingerprint = Lan.Fingerprint(lanCert),
-            hosts = Lan.Addresses(lan.ExtraHosts),
+            hosts = Lan.Addresses(lan.ExtraHosts, lan.TrustedAddresses),
             macs = WakeOnLan.LocalMacs(),
         });
     }
@@ -3171,7 +3171,7 @@ public partial class Program
             port = lanPort,
             token = lan.Token,
             fingerprint = Lan.Fingerprint(lanCert),
-            hosts = Lan.Addresses(lan.ExtraHosts),
+            hosts = Lan.Addresses(lan.ExtraHosts, lan.TrustedAddresses),
             macs = WakeOnLan.LocalMacs(),
         });
     }

@@ -1060,6 +1060,13 @@ public sealed class LanConfig
     /// <summary>Extra names a browser may open the panel at, such as this computer's Tailscale name
     /// (pc.tailnet.ts.net); the detected addresses and this computer's own name are always accepted.</summary>
     public List<string> BrowserHosts { get; set; } = [];
+    /// <summary>
+    /// Opt-in trusted addresses: CIDR ranges (e.g. "100.64.0.0/10") and/or exact addresses (e.g. "192.168.1.100").
+    /// Addresses covered by these are trusted in addition to the built-in classes (private LAN and Tailscale).
+    /// Empty or absent = today's behavior exactly (secure default preserved). Use this for a VPN that assigns
+    /// routable addresses outside the private ranges.
+    /// </summary>
+    public List<string> TrustedAddresses { get; set; } = [];
 }
 
 public sealed class UpdateConfig
